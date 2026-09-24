@@ -69,13 +69,12 @@ class ReviewerFollowUpSettingsForm extends Form
             return $this->isLaterThan($value, $this->getData('acceptDays1'));
         }));
 
-        // REQUIRED type so the callback also runs for an empty value; it
-        // only demands an address while test mode is on.
-        $this->addCheck(new FormValidatorCustom($this, 'testEmail', FORM_VALIDATOR_REQUIRED_VALUE, $prefix . 'testEmail', function ($value) {
-            if (!$this->getData('testMode')) {
-                return true;
-            }
-            return filter_var(trim((string) $value), FILTER_VALIDATE_EMAIL) !== false;
+        // Attached to testMode, not testEmail: a REQUIRED validator on
+        // testEmail would make OJS mark the field required in the browser
+        // even with test mode off, and an OPTIONAL one skips empty values.
+        // An unchecked testMode is not posted, so the check only runs when on.
+        $this->addCheck(new FormValidatorCustom($this, 'testMode', FORM_VALIDATOR_OPTIONAL_VALUE, $prefix . 'testEmail', function ($value) {
+            return !$value || filter_var(trim((string) $this->getData('testEmail')), FILTER_VALIDATE_EMAIL) !== false;
         }));
 
         $this->addCheck(new FormValidatorCustom($this, 'ruleTemplates', FORM_VALIDATOR_REQUIRED_VALUE, $prefix . 'template', function ($value) {
