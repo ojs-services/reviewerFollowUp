@@ -63,7 +63,8 @@ class ReviewerFollowUpReminderForm extends Form
     public function initData()
     {
         $service = new ReviewerFollowUpReminderService($this->plugin);
-        $prepared = $service->prepare($this->context, $this->submission, $this->reviewAssignment, $this->templateKey);
+        // Same language rule as core's own email forms: the editor's interface language.
+        $prepared = $service->prepare($this->context, $this->submission, $this->reviewAssignment, $this->templateKey, true, AppLocale::getLocale());
         $this->_data = [
             'subject' => $prepared ? $prepared['subject'] : '',
             'body' => $prepared ? $prepared['body'] : '',
@@ -116,6 +117,7 @@ class ReviewerFollowUpReminderForm extends Form
             'subject' => $this->getData('subject'),
             'body' => $this->getData('body'),
             'sentBy' => $request->getUser()->getId(),
+            'locale' => AppLocale::getLocale(),
         ]);
         parent::execute(...$functionArgs);
         return $result;

@@ -72,20 +72,24 @@ class ReviewerFollowUpReminderService
     }
 
     /**
-     * Journal primary locale if the template has a body there, else en_US,
-     * else null (D-4). MailTemplate itself has no fallback and would send
-     * an empty body.
+     * First locale in which the template has a body: the preferred locale
+     * (manual sends: the editor's interface language, as in core's own
+     * email forms), then the journal's primary locale (automatic sends, as
+     * core's cron task), then en_US. MailTemplate itself has no fallback
+     * and would send an empty body.
      * @param $context Context
      * @param $templateKey string
+     * @param $preferredLocale string|null
      * @return string|null
      */
-    public function resolveLocale($context, $templateKey)
+    public function resolveLocale($context, $templateKey, $preferredLocale = null)
     {
         $template = Services::get('emailTemplate')->getByKey($context->getId(), $templateKey);
         if (!$template) {
             return null;
         }
-        foreach (array_unique([$context->getPrimaryLocale(), self::FALLBACK_LOCALE]) as $locale) {
+        $candidates = array_filter([$preferredLocale, $context->getPrimaryLocale(), self::FALLBACK_LOCALE]);
+        foreach (array_unique($candidates) as $locale) {
             if (trim((string) $template->getData('body', $locale)) !== '') {
                 return $locale;
             }
@@ -101,11 +105,12 @@ class ReviewerFollowUpReminderService
      * @param $reviewAssignment ReviewAssignment
      * @param $templateKey string
      * @param $withAccessKey boolean False in test mode: no access key is created
+     * @param $preferredLocale string|null See resolveLocale()
      * @return array|null ['subject', 'body', 'locale', 'params'] or null without template data
      */
-    public function prepare($context, $submission, $reviewAssignment, $templateKey, $withAccessKey = true)
+    public function prepare($context, $submission, $reviewAssignment, $templateKey, $withAccessKey = true, $preferredLocale = null)
     {
-        $locale = $this->resolveLocale($context, $templateKey);
+        $locale = $this->resolveLocale($context, $templateKey, $preferredLocale);
         if ($locale === null) {
             return null;
         }
@@ -131,7 +136,8 @@ class ReviewerFollowUpReminderService
      * @param $templateKey string
      * @param $ruleKey string manual, invite_1, ...
      * @param $triggerSource string manual, acron, traffic, cron
-     * @param $options array subject/body (manual edits), sentBy (user id), testEmail
+     * @param $options array subject/body (manual edits), sentBy (user id), testEmail,
+     *   locale (preferred template locale; manual sends pass the interface language)
      * @return array ['status' => sent|failed|skipped, 'reason' => ?string, 'logId' => int]
      * @throws ReviewerFollowUpSchemaException
      */
@@ -160,7 +166,8 @@ class ReviewerFollowUpReminderService
         }
         $testMode = !empty($options['testEmail']);
         // A test address must never receive a working one-click key for a real reviewer.
-        $prepared = $skip ? null : $this->prepare($context, $submission, $reviewAssignment, $templateKey, !$testMode);
+        $preferredLocale = isset($options['locale']) ? $options['locale'] : null;
+        $prepared = $skip ? null : $this->prepare($context, $submission, $reviewAssignment, $templateKey, !$testMode, $preferredLocale);
         if (!$skip && !$prepared) {
             $skip = 'no_template_data';
         }
