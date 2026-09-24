@@ -12,16 +12,15 @@
  * @brief Reviewer Follow-Up: manual and rule-based reminders for reviewers
  *        who have not responded to, or not completed, a review request.
  *
- * Sprint 1 (skeleton) scope:
  *   - install path: Laravel migration + email templates via Installer::postInstall
  *   - self-heal in register()/setEnabled() for file-copy installs and
  *     upgrades without the installer (guarded by the schemaStamp setting,
  *     which the DAOs clear when a table turns out to be missing)
- *   - per-journal settings form
- *   - AcronPlugin::parseCronTab registered unconditionally as a no-op
- *
- * The grid feature, component handler, rule engine and scheduled task are
- * added in later sprints.
+ *   - "Send Reminder" row action on the editorial reviewer grid
+ *     (reviewergridhandler::initfeatures) and its component handler
+ *   - automatic rules run by acron once a day and, as a fallback, by
+ *     backend page traffic at most once an hour (shared site-level lock)
+ *   - per-journal settings form with status, preview and recent sends
  */
 
 import('lib.pkp.classes.plugins.GenericPlugin');
@@ -45,6 +44,9 @@ class ReviewerFollowUpPlugin extends GenericPlugin
         'due_before' => 'dueBeforeDays',
         'response_due_before' => 'responseDueBeforeDays',
     ];
+
+    /** Component path of the manual reminder handler. */
+    const HANDLER_COMPONENT = 'plugins.generic.reviewerFollowUp.controllers.ReviewerFollowUpHandler';
 
     /** Site-wide (context 0) setting holding the version the schema/templates were verified for. */
     const SETTING_SCHEMA_STAMP = 'schemaStamp';
@@ -72,9 +74,118 @@ class ReviewerFollowUpPlugin extends GenericPlugin
 
         if ($this->getEnabled($mainContextId)) {
             $this->selfHeal();
+            // Editorial reviewer grid only; the author dashboard grid
+            // (AuthorReviewerGridHandler) has its own hook name and is left alone.
+            HookRegistry::register('reviewergridhandler::initfeatures', [$this, 'callbackInitGridFeatures']);
+            HookRegistry::register('LoadComponentHandler', [$this, 'callbackLoadComponentHandler']);
+            HookRegistry::register('TemplateManager::setupBackendPage', [$this, 'callbackBackendPage']);
         }
 
         return true;
+    }
+
+    /**
+     * @param $hookName string
+     * @param $args array [$grid, $request, $args, &$features]
+     * @return boolean
+     */
+    public function callbackInitGridFeatures($hookName, $args)
+    {
+        $this->import('classes.ReviewerFollowUpGridFeature');
+        $features =& $args[3];
+        $features[] = new ReviewerFollowUpGridFeature($this);
+        return false;
+    }
+
+    /**
+     * @param $hookName string
+     * @param $args array [&$component, &$op]
+     * @return boolean
+     */
+    public function callbackLoadComponentHandler($hookName, $args)
+    {
+        if ($args[0] !== self::HANDLER_COMPONENT) {
+            return false;
+        }
+        $this->import('controllers.ReviewerFollowUpHandler');
+        ReviewerFollowUpHandler::setPlugin($this);
+        return true;
+    }
+
+    /**
+     * Traffic fallback: a logged-in backend page request schedules a run
+     * after the response when the last run is more than an hour old. The
+     * runner re-checks the interval and takes the shared lock.
+     * @param $hookName string
+     * @param $args array
+     * @return boolean
+     */
+    public function callbackBackendPage($hookName, $args)
+    {
+        static $scheduled = false;
+        $request = Application::get()->getRequest();
+        if ($scheduled || !is_a($request->getRouter(), 'PKPPageRouter') || !$request->getUser()) {
+            return false;
+        }
+        if (!$this->getRunner()->isTrafficRunDue()) {
+            return false;
+        }
+        $scheduled = true;
+        // Shutdown functions may run with another working directory (Apache);
+        // plugin imports are relative to the OJS root, so remember it.
+        register_shutdown_function([$this, 'runFromTraffic'], getcwd());
+        return false;
+    }
+
+    /**
+     * Shutdown function for the traffic fallback.
+     * @param $workingDir string OJS root at request time
+     */
+    public function runFromTraffic($workingDir)
+    {
+        if (function_exists('fastcgi_finish_request')) {
+            fastcgi_finish_request();
+        }
+        chdir($workingDir);
+        try {
+            $this->getRunner()->run('traffic');
+        } catch (Throwable $e) {
+            error_log('[reviewerFollowUp] traffic run failed: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * @return ReviewerFollowUpRunner
+     */
+    public function getRunner()
+    {
+        $this->import('classes.ReviewerFollowUpRunner');
+        return new ReviewerFollowUpRunner($this);
+    }
+
+    /**
+     * Name under which plugin_settings rows are stored.
+     * @return string
+     */
+    public function getSettingsName()
+    {
+        return strtolower_codesafe($this->getName());
+    }
+
+    /**
+     * Read a site-level (context 0) setting straight from the database,
+     * bypassing the plugin settings file cache (stamp, lock, last run).
+     * @param $name string
+     * @return string|null
+     */
+    public function readSiteSetting($name)
+    {
+        $row = Illuminate\Database\Capsule\Manager::table('plugin_settings')
+            ->where('plugin_name', $this->getSettingsName())
+            ->where('context_id', CONTEXT_SITE)
+            ->where('setting_name', $name)
+            ->first(['setting_value']);
+        return $row ? $row->setting_value : null;
     }
 
     /**
@@ -188,14 +299,28 @@ class ReviewerFollowUpPlugin extends GenericPlugin
     }
 
     /**
-     * Acron crontab hook. The scheduled task is added in Sprint 3; until
-     * then this is a deliberate no-op.
+     * Acron crontab hook: add our task file when the plugin is enabled in
+     * any journal. The crontab is rebuilt from requests of any context, so
+     * getEnabled() of the current one is not enough.
      * @param $hookName string
      * @param $args array [&$taskFilesPath]
      * @return boolean
      */
     public function callbackParseCronTab($hookName, $args)
     {
+        $taskFilesPath =& $args[0];
+        $file = $this->getPluginPath() . '/scheduledTasks.xml';
+        if (in_array($file, $taskFilesPath)) {
+            return false;
+        }
+        $enabledSomewhere = Illuminate\Database\Capsule\Manager::table('plugin_settings')
+            ->where('plugin_name', $this->getSettingsName())
+            ->where('setting_name', 'enabled')
+            ->where('setting_value', '1')
+            ->exists();
+        if ($enabledSomewhere || !Config::getVar('general', 'installed')) {
+            $taskFilesPath[] = $file;
+        }
         return false;
     }
 
@@ -351,13 +476,7 @@ class ReviewerFollowUpPlugin extends GenericPlugin
      */
     protected function readSchemaStamp()
     {
-        $pluginSettingsDao = DAORegistry::getDAO('PluginSettingsDAO'); /* @var $pluginSettingsDao PluginSettingsDAO */
-        $result = $pluginSettingsDao->retrieve(
-            'SELECT setting_value FROM plugin_settings WHERE plugin_name = ? AND context_id = ? AND setting_name = ?',
-            [strtolower_codesafe($this->getName()), CONTEXT_SITE, self::SETTING_SCHEMA_STAMP]
-        );
-        $row = $result->current();
-        return $row ? $row->setting_value : null;
+        return $this->readSiteSetting(self::SETTING_SCHEMA_STAMP);
     }
 
     /**

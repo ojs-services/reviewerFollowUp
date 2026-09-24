@@ -246,7 +246,38 @@ class ReviewerFollowUpSettingsForm extends Form
             'templateOptions' => $this->getTemplateOptions(),
             'autoEnabledAt' => $autoEnabledAt ?: null,
         ]);
+        $templateMgr->assign($this->getStatusData());
         return parent::fetch($request, $template, $display);
+    }
+
+    /**
+     * Read-only status panel: last run, core reminder conflict, dry-run
+     * preview and the latest sends.
+     * @return array
+     */
+    protected function getStatusData()
+    {
+        $context = Services::get('context')->get($this->contextId);
+        $counts = $this->plugin->getSetting($this->contextId, 'lastRunCounts');
+        $data = [
+            'lastRunAt' => $this->plugin->readSiteSetting('lastRunAt'),
+            'lastRunSource' => $this->plugin->readSiteSetting('lastRunSource'),
+            'lastRunCounts' => is_array($counts) ? $counts : null,
+            'coreReminderConflict' => (int) $context->getData('numDaysBeforeInviteReminder') > 0
+                || (int) $context->getData('numDaysBeforeSubmitReminder') > 0,
+            'previewRows' => [],
+            'recentRows' => [],
+            'statusError' => null,
+        ];
+        try {
+            $this->plugin->import('classes.ReviewerFollowUpRuleEngine');
+            $engine = new ReviewerFollowUpRuleEngine($this->plugin);
+            $data['previewRows'] = $engine->plan($context);
+            $data['recentRows'] = DAORegistry::getDAO('ReviewerFollowUpLogDAO')->getRecent($this->contextId, 20);
+        } catch (ReviewerFollowUpSchemaException $e) {
+            $data['statusError'] = $e->getMessage();
+        }
+        return $data;
     }
 
     /**

@@ -114,9 +114,6 @@ msgstr "Required in test mode. The subject then starts with [TEST → reviewer's
 msgid "plugins.generic.reviewerFollowUp.settings.status.title"
 msgstr "Status and preview"
 
-msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
-msgstr "The scheduler status, a preview of the next run and the latest sends will be shown here. Automatic sending is not active in this version yet."
-
 msgid "plugins.generic.reviewerFollowUp.settings.error.range"
 msgstr "Please enter a whole number between {$min} and {$max}."
 
@@ -134,3 +131,159 @@ msgstr "The Reviewer Follow-Up database tables are missing. They will be recreat
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Please choose a valid email template for every rule."
+
+msgid "plugins.generic.reviewerFollowUp.action.sendReminder"
+msgstr "Send Reminder"
+
+msgid "plugins.generic.reviewerFollowUp.modal.title"
+msgstr "Send a reminder to the reviewer"
+
+msgid "plugins.generic.reviewerFollowUp.modal.summary"
+msgstr "Status"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recipient"
+msgstr "Recipient"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateNotified"
+msgstr "Invited"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateResponseDue"
+msgstr "Response due"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateConfirmed"
+msgstr "Accepted"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateDue"
+msgstr "Review due"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
+msgstr "Last reminder"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
+msgstr "sent with Reviewer Follow-Up"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
+msgstr "sent with OJS's own Send Reminder link"
+
+msgid "plugins.generic.reviewerFollowUp.modal.template"
+msgstr "Template"
+
+msgid "plugins.generic.reviewerFollowUp.modal.subject"
+msgstr "Subject"
+
+msgid "plugins.generic.reviewerFollowUp.modal.body"
+msgstr "Message"
+
+msgid "plugins.generic.reviewerFollowUp.modal.send"
+msgstr "Send"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recentWarning"
+msgstr "A reminder was already sent to this reviewer in the last 24 hours. You can still send another one."
+
+msgid "plugins.generic.reviewerFollowUp.modal.reviewerDisabled"
+msgstr "This reviewer's account is disabled, so the reminder cannot be sent."
+
+msgid "plugins.generic.reviewerFollowUp.modal.noTemplateData"
+msgstr "The email template {$templateKey} has no text in this journal's primary language or in English. Add it under Settings > Workflow > Emails."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deliveryNote"
+msgstr "\"Sent\" means the OJS mail system accepted the message. Delivery to the reviewer's inbox cannot be confirmed."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.subject"
+msgstr "Please enter a subject."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.body"
+msgstr "Please enter a message."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sent"
+msgstr "The reminder was sent."
+
+msgid "plugins.generic.reviewerFollowUp.notification.failed"
+msgstr "The mail system did not accept the reminder. See the latest attempts in the plugin settings."
+
+msgid "plugins.generic.reviewerFollowUp.notification.skipped"
+msgstr "The reminder was not sent (disabled reviewer, invalid address or missing template text)."
+
+msgid "plugins.generic.reviewerFollowUp.error.notActive"
+msgstr "This review assignment is no longer waiting for the reviewer (declined, cancelled, completed or not in the current round), so no reminder can be sent."
+
+msgid "plugins.generic.reviewerFollowUp.task.name"
+msgstr "Reviewer Follow-Up automatic reminders"
+
+msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
+msgstr "OJS's own automatic review reminders are also switched on (Settings > Workflow > Review). Reviewers may receive two reminders; consider turning one of them off."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun"
+msgstr "Last run: {$date} ({$source})."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRunCounts"
+msgstr "This journal: sent {$sent}, failed {$failed}, skipped {$skipped}, deferred {$deferred}."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
+msgstr "Automatic reminders have not run yet."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
+msgstr "If the reminders ran now"
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.description"
+msgstr "Nothing is sent from this list. It uses the saved settings; save first to preview changes."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.empty"
+msgstr "Nothing would be sent right now."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.title"
+msgstr "Latest 20 attempts"
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.description"
+msgstr "\"Sent\" means the OJS mail system accepted the message."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.empty"
+msgstr "No reminders yet."
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.reviewer"
+msgstr "Reviewer"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.submission"
+msgstr "Submission"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.rule"
+msgstr "Rule"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.template"
+msgstr "Template"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.trigger"
+msgstr "Due on"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.action"
+msgstr "Result"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.date"
+msgstr "Date"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.source"
+msgstr "Source"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.status"
+msgstr "Status"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.send"
+msgstr "Would be sent"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.superseded"
+msgstr "Skipped: a later rule is due"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.expired"
+msgstr "Skipped: more than 3 days late"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
+msgstr "Waiting: reminded within the cooldown"
+
+msgid "plugins.generic.reviewerFollowUp.status.sent"
+msgstr "Sent"
+
+msgid "plugins.generic.reviewerFollowUp.status.failed"
+msgstr "Failed"
+
+msgid "plugins.generic.reviewerFollowUp.status.skipped"
+msgstr "Skipped"

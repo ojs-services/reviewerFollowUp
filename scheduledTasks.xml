@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE scheduled_tasks SYSTEM "../../../lib/pkp/dtd/scheduledTasks.dtd">
+
+<!--
+  * plugins/generic/reviewerFollowUp/scheduledTasks.xml
+  *
+  * Copyright (c) 2026 OJS Services
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * No <frequency>: acron then runs the task once a day, identically on
+  * PHP 7 and 8 (guide D-10). Rules are day-based with a 3-day catch-up
+  * window, and backend traffic triggers an extra run at most hourly.
+  -->
+
+<scheduled_tasks>
+	<task class="plugins.generic.reviewerFollowUp.classes.tasks.ReviewerFollowUpTask">
+		<descr>Reviewer Follow-Up: send automatic reviewer reminders.</descr>
+	</task>
+</scheduled_tasks>

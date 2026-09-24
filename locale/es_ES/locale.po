@@ -114,9 +114,6 @@ msgstr "Obligatoria en modo de prueba. El asunto empezará con [TEST → direcci
 msgid "plugins.generic.reviewerFollowUp.settings.status.title"
 msgstr "Estado y vista previa"
 
-msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
-msgstr "Aquí se mostrarán el estado del programador, una vista previa de la próxima ejecución y los últimos envíos. El envío automático aún no está activo en esta versión."
-
 msgid "plugins.generic.reviewerFollowUp.settings.error.range"
 msgstr "Introduzca un número entero entre {$min} y {$max}."
 
@@ -134,3 +131,159 @@ msgstr "Faltan las tablas de la base de datos de Reviewer Follow-Up. Se volverá
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Elija una plantilla de correo válida para cada regla."
+
+msgid "plugins.generic.reviewerFollowUp.action.sendReminder"
+msgstr "Enviar recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.modal.title"
+msgstr "Enviar un recordatorio al revisor"
+
+msgid "plugins.generic.reviewerFollowUp.modal.summary"
+msgstr "Estado"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recipient"
+msgstr "Destinatario"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateNotified"
+msgstr "Invitado el"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateResponseDue"
+msgstr "Fecha límite de respuesta"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateConfirmed"
+msgstr "Aceptado el"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateDue"
+msgstr "Fecha límite de la revisión"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
+msgstr "Último recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
+msgstr "enviado con Reviewer Follow-Up"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
+msgstr "enviado con el enlace de recordatorio propio de OJS"
+
+msgid "plugins.generic.reviewerFollowUp.modal.template"
+msgstr "Plantilla"
+
+msgid "plugins.generic.reviewerFollowUp.modal.subject"
+msgstr "Asunto"
+
+msgid "plugins.generic.reviewerFollowUp.modal.body"
+msgstr "Mensaje"
+
+msgid "plugins.generic.reviewerFollowUp.modal.send"
+msgstr "Enviar"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recentWarning"
+msgstr "Ya se envió un recordatorio a este revisor en las últimas 24 horas. Aun así puede enviar otro."
+
+msgid "plugins.generic.reviewerFollowUp.modal.reviewerDisabled"
+msgstr "La cuenta de este revisor está desactivada, por lo que no se puede enviar el recordatorio."
+
+msgid "plugins.generic.reviewerFollowUp.modal.noTemplateData"
+msgstr "La plantilla de correo {$templateKey} no tiene texto en el idioma principal de la revista ni en inglés. Añádalo en Ajustes > Flujo de trabajo > Correos electrónicos."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deliveryNote"
+msgstr "\"Enviado\" significa que el sistema de correo de OJS aceptó el mensaje. No se puede confirmar la entrega en el buzón del revisor."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.subject"
+msgstr "Introduzca un asunto."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.body"
+msgstr "Introduzca un mensaje."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sent"
+msgstr "Se envió el recordatorio."
+
+msgid "plugins.generic.reviewerFollowUp.notification.failed"
+msgstr "El sistema de correo no aceptó el recordatorio. Consulte los últimos intentos en los ajustes del módulo."
+
+msgid "plugins.generic.reviewerFollowUp.notification.skipped"
+msgstr "No se envió el recordatorio (revisor desactivado, dirección no válida o falta el texto de la plantilla)."
+
+msgid "plugins.generic.reviewerFollowUp.error.notActive"
+msgstr "Esta asignación de revisión ya no está pendiente del revisor (rechazada, cancelada, completada o no pertenece a la ronda actual), por lo que no se puede enviar un recordatorio."
+
+msgid "plugins.generic.reviewerFollowUp.task.name"
+msgstr "Recordatorios automáticos de Reviewer Follow-Up"
+
+msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
+msgstr "Los recordatorios automáticos propios de OJS también están activados (Ajustes > Flujo de trabajo > Revisión). Los revisores podrían recibir dos recordatorios; considere desactivar uno."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun"
+msgstr "Última ejecución: {$date} ({$source})."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRunCounts"
+msgstr "Esta revista: enviados {$sent}, fallidos {$failed}, omitidos {$skipped}, aplazados {$deferred}."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
+msgstr "Los recordatorios automáticos aún no se han ejecutado."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
+msgstr "Si los recordatorios se ejecutaran ahora"
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.description"
+msgstr "Desde esta lista no se envía nada. Usa los ajustes guardados; guarde primero para ver los cambios."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.empty"
+msgstr "Ahora mismo no se enviaría nada."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.title"
+msgstr "Últimos 20 intentos"
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.description"
+msgstr "\"Enviado\" significa que el sistema de correo de OJS aceptó el mensaje."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.empty"
+msgstr "Todavía no hay recordatorios."
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.reviewer"
+msgstr "Revisor"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.submission"
+msgstr "Envío"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.rule"
+msgstr "Regla"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.template"
+msgstr "Plantilla"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.trigger"
+msgstr "Fecha de activación"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.action"
+msgstr "Resultado"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.date"
+msgstr "Fecha"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.source"
+msgstr "Origen"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.status"
+msgstr "Estado"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.send"
+msgstr "Se enviaría"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.superseded"
+msgstr "Omitido: vence una regla posterior"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.expired"
+msgstr "Omitido: más de 3 días de retraso"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
+msgstr "En espera: recordado dentro del periodo de espera"
+
+msgid "plugins.generic.reviewerFollowUp.status.sent"
+msgstr "Enviado"
+
+msgid "plugins.generic.reviewerFollowUp.status.failed"
+msgstr "Fallido"
+
+msgid "plugins.generic.reviewerFollowUp.status.skipped"
+msgstr "Omitido"

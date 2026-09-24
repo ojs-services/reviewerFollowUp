@@ -114,9 +114,6 @@ msgstr "Test modunda zorunludur. Konu satırı [TEST → hakemin adresi] ile ba�
 msgid "plugins.generic.reviewerFollowUp.settings.status.title"
 msgstr "Durum ve önizleme"
 
-msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
-msgstr "Zamanlayıcı durumu, bir sonraki çalışmanın önizlemesi ve son gönderimler burada gösterilecek. Bu sürümde otomatik gönderim henüz etkin değil."
-
 msgid "plugins.generic.reviewerFollowUp.settings.error.range"
 msgstr "Lütfen {$min} ile {$max} arasında bir tam sayı girin."
 
@@ -134,3 +131,159 @@ msgstr "Hakem Takibi veritabanı tabloları bulunamadı. Tablolar otomatik olara
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Lütfen her kural için geçerli bir e-posta şablonu seçin."
+
+msgid "plugins.generic.reviewerFollowUp.action.sendReminder"
+msgstr "Hatırlatma Gönder"
+
+msgid "plugins.generic.reviewerFollowUp.modal.title"
+msgstr "Hakeme hatırlatma gönder"
+
+msgid "plugins.generic.reviewerFollowUp.modal.summary"
+msgstr "Durum"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recipient"
+msgstr "Alıcı"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateNotified"
+msgstr "Davet tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateResponseDue"
+msgstr "Yanıt son tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateConfirmed"
+msgstr "Kabul tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.dateDue"
+msgstr "Değerlendirme son tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
+msgstr "Son hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
+msgstr "Hakem Takibi ile gönderildi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
+msgstr "OJS'in kendi hatırlatma bağlantısıyla gönderildi"
+
+msgid "plugins.generic.reviewerFollowUp.modal.template"
+msgstr "Şablon"
+
+msgid "plugins.generic.reviewerFollowUp.modal.subject"
+msgstr "Konu"
+
+msgid "plugins.generic.reviewerFollowUp.modal.body"
+msgstr "İleti"
+
+msgid "plugins.generic.reviewerFollowUp.modal.send"
+msgstr "Gönder"
+
+msgid "plugins.generic.reviewerFollowUp.modal.recentWarning"
+msgstr "Bu hakeme son 24 saat içinde zaten bir hatırlatma gönderildi. Yine de yeni bir hatırlatma gönderebilirsiniz."
+
+msgid "plugins.generic.reviewerFollowUp.modal.reviewerDisabled"
+msgstr "Bu hakemin hesabı devre dışı olduğu için hatırlatma gönderilemez."
+
+msgid "plugins.generic.reviewerFollowUp.modal.noTemplateData"
+msgstr "{$templateKey} e-posta şablonunun derginin birincil dilinde ya da İngilizce metni yok. Ayarlar > İş Akışı > E-postalar ekranından ekleyin."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deliveryNote"
+msgstr "\"Gönderildi\", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir. Hakemin gelen kutusuna ulaştığı doğrulanamaz."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.subject"
+msgstr "Lütfen bir konu girin."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.body"
+msgstr "Lütfen bir ileti girin."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sent"
+msgstr "Hatırlatma gönderildi."
+
+msgid "plugins.generic.reviewerFollowUp.notification.failed"
+msgstr "E-posta sistemi hatırlatmayı kabul etmedi. Eklenti ayarlarındaki son denemelere bakın."
+
+msgid "plugins.generic.reviewerFollowUp.notification.skipped"
+msgstr "Hatırlatma gönderilmedi (devre dışı hakem, geçersiz adres ya da eksik şablon metni)."
+
+msgid "plugins.generic.reviewerFollowUp.error.notActive"
+msgstr "Bu hakem ataması artık hakemi beklemiyor (reddedildi, iptal edildi, tamamlandı ya da güncel turda değil); hatırlatma gönderilemez."
+
+msgid "plugins.generic.reviewerFollowUp.task.name"
+msgstr "Hakem Takibi otomatik hatırlatmaları"
+
+msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
+msgstr "OJS'in kendi otomatik değerlendirme hatırlatmaları da açık (Ayarlar > İş Akışı > İnceleme). Hakemler iki hatırlatma alabilir; birini kapatmayı düşünün."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun"
+msgstr "Son çalışma: {$date} ({$source})."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRunCounts"
+msgstr "Bu dergi: gönderilen {$sent}, başarısız {$failed}, atlanan {$skipped}, ertelenen {$deferred}."
+
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
+msgstr "Otomatik hatırlatmalar henüz çalışmadı."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
+msgstr "Şimdi çalışsaydı"
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.description"
+msgstr "Bu listeden hiçbir şey gönderilmez. Kayıtlı ayarları kullanır; değişiklikleri görmek için önce kaydedin."
+
+msgid "plugins.generic.reviewerFollowUp.settings.preview.empty"
+msgstr "Şu anda hiçbir şey gönderilmezdi."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.title"
+msgstr "Son 20 deneme"
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.description"
+msgstr "\"Gönderildi\", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir."
+
+msgid "plugins.generic.reviewerFollowUp.settings.recent.empty"
+msgstr "Henüz hatırlatma yok."
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.reviewer"
+msgstr "Hakem"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.submission"
+msgstr "Gönderi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.rule"
+msgstr "Kural"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.template"
+msgstr "Şablon"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.trigger"
+msgstr "Tetik tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.action"
+msgstr "Sonuç"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.date"
+msgstr "Tarih"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.source"
+msgstr "Kaynak"
+
+msgid "plugins.generic.reviewerFollowUp.settings.col.status"
+msgstr "Durum"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.send"
+msgstr "Gönderilirdi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.superseded"
+msgstr "Atlanır: daha geç bir kural vadeli"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.expired"
+msgstr "Atlanır: 3 günden fazla gecikmiş"
+
+msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
+msgstr "Bekliyor: bekleme süresi içinde hatırlatıldı"
+
+msgid "plugins.generic.reviewerFollowUp.status.sent"
+msgstr "Gönderildi"
+
+msgid "plugins.generic.reviewerFollowUp.status.failed"
+msgstr "Başarısız"
+
+msgid "plugins.generic.reviewerFollowUp.status.skipped"
+msgstr "Atlandı"
