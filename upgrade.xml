@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE install SYSTEM "../../../lib/pkp/dtd/install.dtd">
+
+<!--
+  * plugins/generic/reviewerFollowUp/upgrade.xml
+  *
+  * Copyright (c) 2026 OJS Services
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Intentionally empty upgrade descriptor. OJS 3.3 only runs the plugin
+  * installer (and with it Installer::postInstall -> migration + email
+  * templates) on a plugin upgrade when this file exists.
+  -->
+
+<install />

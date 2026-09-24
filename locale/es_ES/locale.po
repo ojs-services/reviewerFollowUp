@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: reviewerFollowUp 1.0.0.0\n"
+"Report-Msgid-Bugs-To: info@ojs-services.com\n"
+"Last-Translator: OJS Services <info@ojs-services.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_ES\n"
+
+msgid "plugins.generic.reviewerFollowUp.displayName"
+msgstr "Seguimiento de Revisores"
+
+msgid "plugins.generic.reviewerFollowUp.description"
+msgstr "Envía recordatorios a los revisores que no han respondido a una invitación de revisión o no han completado su revisión, de forma manual o mediante reglas configurables, y registra cada envío."
+
+msgid "plugins.generic.reviewerFollowUp.settings.intro"
+msgstr "Recuerda a los revisores que no han respondido a una invitación o no han enviado su revisión. Los recordatorios automáticos siguen las reglas siguientes; cada intento queda registrado."
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.title"
+msgstr "Recordatorios automáticos"
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.description"
+msgstr "Desactivado por defecto. No se envía nada automáticamente hasta que lo active."
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabled"
+msgstr "Enviar recordatorios automáticos según las reglas siguientes"
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabledAt"
+msgstr "Los recordatorios automáticos se activaron el {$date}. Solo se incluyen las asignaciones de revisión creadas después de ese momento, salvo que cambie el ajuste de abajo."
+
+msgid "plugins.generic.reviewerFollowUp.settings.daysHelp"
+msgstr "Días enteros, de 0 a 365. 0 desactiva el recordatorio."
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.invite"
+msgstr "Invitación sin respuesta"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.accept"
+msgstr "Revisión aceptada, no enviada"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.due"
+msgstr "Fecha límite de la revisión"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays1"
+msgstr "Primer recordatorio, días después de la invitación"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays2"
+msgstr "Segundo recordatorio, días después de la invitación"
+
+msgid "plugins.generic.reviewerFollowUp.settings.responseDueBeforeDays"
+msgstr "Días antes de la fecha límite de respuesta"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays1"
+msgstr "Primer recordatorio, días después de la aceptación"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays2"
+msgstr "Segundo recordatorio, días después de la aceptación"
+
+msgid "plugins.generic.reviewerFollowUp.settings.dueBeforeDays"
+msgstr "Días antes de la fecha límite de la revisión"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.title"
+msgstr "Plantillas de correo electrónico"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.description"
+msgstr "Elija el correo que envía cada regla. Las plantillas del módulo se pueden editar en Ajustes > Flujo de trabajo > Correos electrónicos."
+
+msgid "plugins.generic.reviewerFollowUp.settings.templateOption"
+msgstr "{$key} — {$subject}"
+
+msgid "plugins.generic.reviewerFollowUp.rule.manual"
+msgstr "Recordatorio manual"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_1"
+msgstr "Invitación sin respuesta: primer recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_2"
+msgstr "Invitación sin respuesta: segundo recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_1"
+msgstr "Revisión aceptada, no enviada: primer recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_2"
+msgstr "Revisión aceptada, no enviada: segundo recordatorio"
+
+msgid "plugins.generic.reviewerFollowUp.rule.due_before"
+msgstr "Se acerca la fecha límite de la revisión"
+
+msgid "plugins.generic.reviewerFollowUp.rule.response_due_before"
+msgstr "Se acerca la fecha límite de respuesta"
+
+msgid "plugins.generic.reviewerFollowUp.settings.safety.title"
+msgstr "Seguridad"
+
+msgid "plugins.generic.reviewerFollowUp.settings.maxPerRun"
+msgstr "Máximo de correos por ejecución"
+
+msgid "plugins.generic.reviewerFollowUp.settings.cooldownHours"
+msgstr "Horas de espera tras cualquier recordatorio al mismo revisor"
+
+msgid "plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"
+msgstr "Aplicar las reglas automáticas solo a las asignaciones de revisión creadas después de activar los recordatorios automáticos (recomendado)"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testMode"
+msgstr "Modo de prueba: enviar los recordatorios automáticos a la dirección de prueba en lugar de al revisor"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail"
+msgstr "Dirección de correo de prueba"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail.description"
+msgstr "Obligatoria en modo de prueba. El asunto empezará con [TEST → dirección del revisor]."
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.title"
+msgstr "Estado y vista previa"
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
+msgstr "Aquí se mostrarán el estado del programador, una vista previa de la próxima ejecución y los últimos envíos. El envío automático aún no está activo en esta versión."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.range"
+msgstr "Introduzca un número entero entre {$min} y {$max}."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.inviteOrder"
+msgstr "El segundo recordatorio de invitación debe ser posterior al primero o ser 0."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.acceptOrder"
+msgstr "El segundo recordatorio de revisión debe ser posterior al primero o ser 0."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
+msgstr "El modo de prueba necesita una dirección de correo de prueba válida."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.template"
+msgstr "Elija una plantilla de correo válida para cada regla."

@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: reviewerFollowUp 1.0.0.0\n"
+"Report-Msgid-Bugs-To: info@ojs-services.com\n"
+"Last-Translator: OJS Services <info@ojs-services.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
+
+msgid "plugins.generic.reviewerFollowUp.displayName"
+msgstr "Hakem Takibi"
+
+msgid "plugins.generic.reviewerFollowUp.description"
+msgstr "Değerlendirme davetini yanıtlamamış ya da değerlendirmesini tamamlamamış hakemlere elle veya ayarlanabilir kurallarla hatırlatma gönderir ve her gönderimi kayda alır."
+
+msgid "plugins.generic.reviewerFollowUp.settings.intro"
+msgstr "Daveti yanıtlamamış ya da değerlendirmesini göndermemiş hakemlere hatırlatma yapar. Otomatik hatırlatmalar aşağıdaki kurallara göre çalışır; her deneme kayda alınır."
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.title"
+msgstr "Otomatik hatırlatmalar"
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.description"
+msgstr "Varsayılan olarak kapalıdır. Bunu açana kadar hiçbir e-posta otomatik gönderilmez."
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabled"
+msgstr "Aşağıdaki kurallara göre otomatik hatırlatma gönder"
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabledAt"
+msgstr "Otomatik hatırlatmalar {$date} tarihinde açıldı. Aşağıdaki ayarı değiştirmediğiniz sürece yalnızca bu andan sonra oluşturulan hakem atamaları dahil edilir."
+
+msgid "plugins.generic.reviewerFollowUp.settings.daysHelp"
+msgstr "Tam gün, 0 ile 365 arası. 0 hatırlatmayı kapatır."
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.invite"
+msgstr "Davet yanıtlanmadı"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.accept"
+msgstr "Değerlendirme kabul edildi, gönderilmedi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.due"
+msgstr "Değerlendirme son tarihi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays1"
+msgstr "İlk hatırlatma, davetten kaç gün sonra"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays2"
+msgstr "İkinci hatırlatma, davetten kaç gün sonra"
+
+msgid "plugins.generic.reviewerFollowUp.settings.responseDueBeforeDays"
+msgstr "Yanıt son tarihinden kaç gün önce"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays1"
+msgstr "İlk hatırlatma, kabulden kaç gün sonra"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays2"
+msgstr "İkinci hatırlatma, kabulden kaç gün sonra"
+
+msgid "plugins.generic.reviewerFollowUp.settings.dueBeforeDays"
+msgstr "Değerlendirme son tarihinden kaç gün önce"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.title"
+msgstr "E-posta şablonları"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.description"
+msgstr "Her kuralın göndereceği e-postayı seçin. Eklentinin şablonları Ayarlar > İş Akışı > E-postalar ekranında düzenlenebilir."
+
+msgid "plugins.generic.reviewerFollowUp.settings.templateOption"
+msgstr "{$key} — {$subject}"
+
+msgid "plugins.generic.reviewerFollowUp.rule.manual"
+msgstr "Elle gönderilen hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_1"
+msgstr "Davet yanıtlanmadı: ilk hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_2"
+msgstr "Davet yanıtlanmadı: ikinci hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_1"
+msgstr "Kabul edildi, gönderilmedi: ilk hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_2"
+msgstr "Kabul edildi, gönderilmedi: ikinci hatırlatma"
+
+msgid "plugins.generic.reviewerFollowUp.rule.due_before"
+msgstr "Değerlendirme son tarihi yaklaşıyor"
+
+msgid "plugins.generic.reviewerFollowUp.rule.response_due_before"
+msgstr "Yanıt son tarihi yaklaşıyor"
+
+msgid "plugins.generic.reviewerFollowUp.settings.safety.title"
+msgstr "Güvenlik"
+
+msgid "plugins.generic.reviewerFollowUp.settings.maxPerRun"
+msgstr "Bir çalışmada en fazla e-posta"
+
+msgid "plugins.generic.reviewerFollowUp.settings.cooldownHours"
+msgstr "Aynı hakeme giden herhangi bir hatırlatmadan sonra beklenecek saat"
+
+msgid "plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"
+msgstr "Otomatik kuralları yalnızca otomatik hatırlatmalar açıldıktan sonra oluşturulan hakem atamalarına uygula (önerilir)"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testMode"
+msgstr "Test modu: otomatik hatırlatmaları hakeme değil test adresine gönder"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail"
+msgstr "Test e-posta adresi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail.description"
+msgstr "Test modunda zorunludur. Konu satırı [TEST → hakemin adresi] ile başlar."
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.title"
+msgstr "Durum ve önizleme"
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
+msgstr "Zamanlayıcı durumu, bir sonraki çalışmanın önizlemesi ve son gönderimler burada gösterilecek. Bu sürümde otomatik gönderim henüz etkin değil."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.range"
+msgstr "Lütfen {$min} ile {$max} arasında bir tam sayı girin."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.inviteOrder"
+msgstr "İkinci davet hatırlatması ilkinden daha sonra olmalı ya da 0 olmalıdır."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.acceptOrder"
+msgstr "İkinci değerlendirme hatırlatması ilkinden daha sonra olmalı ya da 0 olmalıdır."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
+msgstr "Test modu için geçerli bir test e-posta adresi gerekir."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.template"
+msgstr "Lütfen her kural için geçerli bir e-posta şablonu seçin."

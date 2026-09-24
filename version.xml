@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE version SYSTEM "../../../lib/pkp/dtd/pluginVersion.dtd">
+
+<!--
+  * plugins/generic/reviewerFollowUp/version.xml
+  *
+  * Copyright (c) 2026 OJS Services
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Plugin version information.
+  *
+  * Compatibility: OJS 3.3.0-14 or newer (3.3.0.x series only).
+  * The 3.3 pluginVersion.dtd has no <compatibility> element, so the
+  * supported range is declared here, in README.md and in the Plugin
+  * Gallery entry.
+  -->
+<version>
+	<application>reviewerFollowUp</application>
+	<type>plugins.generic</type>
+	<release>1.0.0.0</release>
+	<date>2026-09-24</date>
+	<lazy-load>1</lazy-load>
+	<class>ReviewerFollowUpPlugin</class>
+</version>

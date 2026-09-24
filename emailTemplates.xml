@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE emails SYSTEM "../../../lib/pkp/dtd/emailTemplates.dtd">
+
+<!--
+  * plugins/generic/reviewerFollowUp/emailTemplates.xml
+  *
+  * Copyright (c) 2026 OJS Services
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Default email templates. Subject, body and description are locale keys
+  * resolved from locale/<locale>/emails.po at install time.
+  * Keys are permanent identifiers (guide 1.5); never rename them.
+  * Roles: from 16 = ROLE_ID_SUB_EDITOR, to 4096 = ROLE_ID_REVIEWER; stage 3 = review.
+  -->
+
+<emails>
+	<email key="REVIEWER_FOLLOWUP_INVITE" can_edit="1" can_disable="0" from_role_id="16" to_role_id="4096" stage_id="3"
+		subject="plugins.generic.reviewerFollowUp.emails.invite.subject"
+		body="plugins.generic.reviewerFollowUp.emails.invite.body"
+		description="plugins.generic.reviewerFollowUp.emails.invite.description"/>
+	<email key="REVIEWER_FOLLOWUP_REVIEW" can_edit="1" can_disable="0" from_role_id="16" to_role_id="4096" stage_id="3"
+		subject="plugins.generic.reviewerFollowUp.emails.review.subject"
+		body="plugins.generic.reviewerFollowUp.emails.review.body"
+		description="plugins.generic.reviewerFollowUp.emails.review.description"/>
+	<email key="REVIEWER_FOLLOWUP_DUE_SOON" can_edit="1" can_disable="0" to_role_id="4096" stage_id="3"
+		subject="plugins.generic.reviewerFollowUp.emails.dueSoon.subject"
+		body="plugins.generic.reviewerFollowUp.emails.dueSoon.body"
+		description="plugins.generic.reviewerFollowUp.emails.dueSoon.description"/>
+	<email key="REVIEWER_FOLLOWUP_RESPONSE_DUE" can_edit="1" can_disable="0" to_role_id="4096" stage_id="3"
+		subject="plugins.generic.reviewerFollowUp.emails.responseDue.subject"
+		body="plugins.generic.reviewerFollowUp.emails.responseDue.body"
+		description="plugins.generic.reviewerFollowUp.emails.responseDue.description"/>
+</emails>

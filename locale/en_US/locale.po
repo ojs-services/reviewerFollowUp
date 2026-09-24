@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: reviewerFollowUp 1.0.0.0\n"
+"Report-Msgid-Bugs-To: info@ojs-services.com\n"
+"Last-Translator: OJS Services <info@ojs-services.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
+
+msgid "plugins.generic.reviewerFollowUp.displayName"
+msgstr "Reviewer Follow-Up"
+
+msgid "plugins.generic.reviewerFollowUp.description"
+msgstr "Send follow-up reminders to reviewers who have not answered a review invitation or not completed their review, manually or by configurable rules, and keep a log of every send."
+
+msgid "plugins.generic.reviewerFollowUp.settings.intro"
+msgstr "Reminds reviewers who have not answered an invitation or not submitted their review. Automatic reminders follow the rules below; every attempt is logged."
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.title"
+msgstr "Automatic reminders"
+
+msgid "plugins.generic.reviewerFollowUp.settings.auto.description"
+msgstr "Off by default. Nothing is sent automatically until you switch this on."
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabled"
+msgstr "Send automatic reminders according to the rules below"
+
+msgid "plugins.generic.reviewerFollowUp.settings.autoEnabledAt"
+msgstr "Automatic reminders were switched on at {$date}. Only review assignments created after this moment are included unless you change the setting below."
+
+msgid "plugins.generic.reviewerFollowUp.settings.daysHelp"
+msgstr "Whole days, 0 to 365. 0 turns the reminder off."
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.invite"
+msgstr "Invitation not answered"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.accept"
+msgstr "Review accepted, not submitted"
+
+msgid "plugins.generic.reviewerFollowUp.settings.group.due"
+msgstr "Review due date"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays1"
+msgstr "First reminder, days after the invitation"
+
+msgid "plugins.generic.reviewerFollowUp.settings.inviteDays2"
+msgstr "Second reminder, days after the invitation"
+
+msgid "plugins.generic.reviewerFollowUp.settings.responseDueBeforeDays"
+msgstr "Days before the response deadline"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays1"
+msgstr "First reminder, days after acceptance"
+
+msgid "plugins.generic.reviewerFollowUp.settings.acceptDays2"
+msgstr "Second reminder, days after acceptance"
+
+msgid "plugins.generic.reviewerFollowUp.settings.dueBeforeDays"
+msgstr "Days before the review due date"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.title"
+msgstr "Email templates"
+
+msgid "plugins.generic.reviewerFollowUp.settings.templates.description"
+msgstr "Choose the email each rule sends. The plugin's templates can be edited under Settings > Workflow > Emails."
+
+msgid "plugins.generic.reviewerFollowUp.settings.templateOption"
+msgstr "{$key} — {$subject}"
+
+msgid "plugins.generic.reviewerFollowUp.rule.manual"
+msgstr "Manual reminder"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_1"
+msgstr "Invitation not answered: first reminder"
+
+msgid "plugins.generic.reviewerFollowUp.rule.invite_2"
+msgstr "Invitation not answered: second reminder"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_1"
+msgstr "Review accepted, not submitted: first reminder"
+
+msgid "plugins.generic.reviewerFollowUp.rule.accept_2"
+msgstr "Review accepted, not submitted: second reminder"
+
+msgid "plugins.generic.reviewerFollowUp.rule.due_before"
+msgstr "Review due date approaching"
+
+msgid "plugins.generic.reviewerFollowUp.rule.response_due_before"
+msgstr "Response deadline approaching"
+
+msgid "plugins.generic.reviewerFollowUp.settings.safety.title"
+msgstr "Safety"
+
+msgid "plugins.generic.reviewerFollowUp.settings.maxPerRun"
+msgstr "Maximum emails per run"
+
+msgid "plugins.generic.reviewerFollowUp.settings.cooldownHours"
+msgstr "Hours to wait after any reminder to the same reviewer"
+
+msgid "plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"
+msgstr "Apply automatic rules only to review assignments created after automatic reminders were switched on (recommended)"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testMode"
+msgstr "Test mode: send automatic reminders to the test address instead of the reviewer"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail"
+msgstr "Test email address"
+
+msgid "plugins.generic.reviewerFollowUp.settings.testEmail.description"
+msgstr "Required in test mode. The subject then starts with [TEST → reviewer's address]."
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.title"
+msgstr "Status and preview"
+
+msgid "plugins.generic.reviewerFollowUp.settings.status.placeholder"
+msgstr "The scheduler status, a preview of the next run and the latest sends will be shown here. Automatic sending is not active in this version yet."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.range"
+msgstr "Please enter a whole number between {$min} and {$max}."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.inviteOrder"
+msgstr "The second invitation reminder must come later than the first one, or be 0."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.acceptOrder"
+msgstr "The second review reminder must come later than the first one, or be 0."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
+msgstr "Test mode needs a valid test email address."
+
+msgid "plugins.generic.reviewerFollowUp.settings.error.template"
+msgstr "Please choose a valid email template for every rule."

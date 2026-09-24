@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plugin_settings SYSTEM "../../../lib/pkp/dtd/pluginSettings.dtd">
+
+<!--
+  * plugins/generic/reviewerFollowUp/settings.xml
+  *
+  * Copyright (c) 2026 OJS Services
+  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
+  *
+  * Default per-journal settings, installed by OJS when a new journal is
+  * created (Context::add). Existing journals fall back to the same values
+  * in ReviewerFollowUpPlugin::getDefaultSettings(). Keep both in sync.
+  -->
+
+<plugin_settings>
+	<setting type="bool">
+		<name>autoEnabled</name>
+		<value>false</value>
+	</setting>
+	<setting type="int">
+		<name>inviteDays1</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>inviteDays2</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>acceptDays1</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>acceptDays2</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>dueBeforeDays</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>responseDueBeforeDays</name>
+		<value>0</value>
+	</setting>
+	<setting type="int">
+		<name>maxPerRun</name>
+		<value>25</value>
+	</setting>
+	<setting type="int">
+		<name>cooldownHours</name>
+		<value>24</value>
+	</setting>
+	<setting type="bool">
+		<name>testMode</name>
+		<value>false</value>
+	</setting>
+	<setting type="bool">
+		<name>onlyNewAssignments</name>
+		<value>true</value>
+	</setting>
+</plugin_settings>
