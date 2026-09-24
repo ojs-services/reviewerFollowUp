@@ -14,6 +14,6 @@
 
 <scheduled_tasks>
 	<task class="plugins.generic.reviewerFollowUp.classes.tasks.ReviewerFollowUpTask">
-		<descr>Reviewer Follow-Up: send automatic reviewer reminders.</descr>
+		<descr>Reviewer Invitation &amp; Review Follow-Up: send automatic reviewer reminders.</descr>
 	</task>
 </scheduled_tasks>

@@ -29,7 +29,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.invite.description"
-msgstr "Enviado por el módulo Reviewer Follow-Up a los revisores que no han respondido a una invitación de revisión (manual o automático). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Enviado por el módulo Seguimiento de Invitaciones y Revisiones a los revisores que no han respondido a una invitación de revisión (manual o automático). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.subject"
 msgstr "Un recordatorio amable sobre su revisión"
@@ -49,7 +49,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.description"
-msgstr "Enviado por el módulo Reviewer Follow-Up a los revisores que aceptaron una solicitud de revisión pero aún no han enviado la revisión (manual o automático). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Enviado por el módulo Seguimiento de Invitaciones y Revisiones a los revisores que aceptaron una solicitud de revisión pero aún no han enviado la revisión (manual o automático). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.subject"
 msgstr "Su revisión vence en {$daysRemaining} día(s)"
@@ -67,7 +67,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.description"
-msgstr "Enviado automáticamente por el módulo Reviewer Follow-Up un número determinado de días antes de la fecha límite de la revisión. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Enviado automáticamente por el módulo Seguimiento de Invitaciones y Revisiones un número determinado de días antes de la fecha límite de la revisión. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.subject"
 msgstr "Por favor, responda a nuestra invitación de revisión antes del {$responseDueDate}"
@@ -87,4 +87,4 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.description"
-msgstr "Enviado automáticamente por el módulo Reviewer Follow-Up un número determinado de días antes de la fecha límite de respuesta a la invitación. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Enviado automáticamente por el módulo Seguimiento de Invitaciones y Revisiones un número determinado de días antes de la fecha límite de respuesta a la invitación. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"

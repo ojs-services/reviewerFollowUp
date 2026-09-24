@@ -10,10 +10,10 @@ msgstr ""
 "Language: tr_TR\n"
 
 msgid "plugins.generic.reviewerFollowUp.displayName"
-msgstr "Hakem Takibi"
+msgstr "Hakemlik Davet-Değerlendirme Takibi"
 
 msgid "plugins.generic.reviewerFollowUp.description"
-msgstr "Değerlendirme davetini yanıtlamamış ya da değerlendirmesini tamamlamamış hakemlere elle veya ayarlanabilir kurallarla hatırlatma gönderir ve her gönderimi kayda alır."
+msgstr "Hakem davetine yanıt vermeyen ve değerlendirmesini tamamlamayan hakemlere manuel ve otomatik hatırlatma gönderir."
 
 msgid "plugins.generic.reviewerFollowUp.settings.intro"
 msgstr "Daveti yanıtlamamış ya da değerlendirmesini göndermemiş hakemlere hatırlatma yapar. Otomatik hatırlatmalar aşağıdaki kurallara göre çalışır; her deneme kayda alınır."
@@ -127,7 +127,7 @@ msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "Test modu için geçerli bir test e-posta adresi gerekir."
 
 msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
-msgstr "Hakem Takibi veritabanı tabloları bulunamadı. Tablolar otomatik olarak yeniden oluşturulacak; lütfen sayfayı yenileyip tekrar deneyin."
+msgstr "Hakemlik Davet-Değerlendirme Takibi veritabanı tabloları bulunamadı. Tablolar otomatik olarak yeniden oluşturulacak; lütfen sayfayı yenileyip tekrar deneyin."
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Lütfen her kural için geçerli bir e-posta şablonu seçin."
@@ -160,7 +160,7 @@ msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
 msgstr "Son hatırlatma"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
-msgstr "Hakem Takibi ile gönderildi"
+msgstr "Hakemlik Davet-Değerlendirme Takibi ile gönderildi"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
 msgstr "OJS'in kendi hatırlatma bağlantısıyla gönderildi"
@@ -208,7 +208,7 @@ msgid "plugins.generic.reviewerFollowUp.error.notActive"
 msgstr "Bu hakem ataması artık hakemi beklemiyor (reddedildi, iptal edildi, tamamlandı ya da güncel turda değil); hatırlatma gönderilemez."
 
 msgid "plugins.generic.reviewerFollowUp.task.name"
-msgstr "Hakem Takibi otomatik hatırlatmaları"
+msgstr "Hakemlik Davet-Değerlendirme Takibi otomatik hatırlatmaları"
 
 msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
 msgstr "OJS'in kendi otomatik değerlendirme hatırlatmaları da açık (Ayarlar > İş Akışı > İnceleme). Hakemler iki hatırlatma alabilir; birini kapatmayı düşünün."

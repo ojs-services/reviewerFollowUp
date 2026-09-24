@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @defgroup plugins_generic_reviewerFollowUp Reviewer Follow-Up
+ * @defgroup plugins_generic_reviewerFollowUp Reviewer Invitation & Review Follow-Up
  */
 
 /**
@@ -11,7 +11,7 @@
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
  * @ingroup plugins_generic_reviewerFollowUp
- * @brief Wrapper for the Reviewer Follow-Up plugin.
+ * @brief Wrapper for the Reviewer Invitation & Review Follow-Up plugin.
  */
 
 require_once('ReviewerFollowUpPlugin.inc.php');

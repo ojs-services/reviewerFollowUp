@@ -36,7 +36,7 @@ class ReviewerFollowUpTask extends ScheduledTask
             $plugin = PluginRegistry::getPlugin('generic', 'reviewerfollowupplugin');
         }
         if (!$plugin) {
-            $this->addExecutionLogEntry('Reviewer Follow-Up plugin is not loaded.', SCHEDULED_TASK_MESSAGE_TYPE_WARNING);
+            $this->addExecutionLogEntry('Reviewer Invitation & Review Follow-Up plugin is not loaded.', SCHEDULED_TASK_MESSAGE_TYPE_WARNING);
             return true;
         }
         $source = defined('SESSION_DISABLE_INIT') && php_sapi_name() === 'cli' ? 'cron' : 'acron';

@@ -9,7 +9,7 @@
  * @class ReviewerFollowUpPlugin
  * @ingroup plugins_generic_reviewerFollowUp
  *
- * @brief Reviewer Follow-Up: manual and rule-based reminders for reviewers
+ * @brief Reviewer Invitation & Review Follow-Up: manual and rule-based reminders for reviewers
  *        who have not responded to, or not completed, a review request.
  *
  *   - install path: Laravel migration + email templates via Installer::postInstall
@@ -492,9 +492,12 @@ class ReviewerFollowUpPlugin extends GenericPlugin
     }
 
     /**
-     * Install any of our default email templates that are missing, and any
-     * locale data missing for an installed site locale we ship emails.po for.
-     * Existing default rows and journal customizations are left untouched.
+     * Install any of our default email templates that are missing, and
+     * (re)write their default locale data for every installed site locale
+     * we ship emails.po for. Runs only when the version changed (stamp), so
+     * updated default texts reach existing installs; OJS's own installer
+     * skips existing keys. Journal customizations are stored separately
+     * (email_templates / email_templates_settings) and are never touched.
      * @return boolean True if every template is installed afterwards.
      */
     protected function installMissingEmailTemplates()
@@ -509,19 +512,10 @@ class ReviewerFollowUpPlugin extends GenericPlugin
                 $emailTemplateDao->installEmailTemplates($templatesFile, $locales, false, $emailKey, true);
                 continue;
             }
-            $installedLocales = [];
-            $result = $emailTemplateDao->retrieve(
-                'SELECT locale FROM email_templates_default_data WHERE email_key = ?',
-                [$emailKey]
-            );
-            foreach ($result as $row) {
-                $installedLocales[] = $row->locale;
-            }
-            $missingLocales = array_values(array_diff($locales, $installedLocales));
-            if (!empty($missingLocales)) {
-                // Only called for locales whose emails.po is registered:
-                // this DAO method deletes before it inserts.
-                $emailTemplateDao->installEmailTemplateLocaleData($templatesFile, $missingLocales, false, $emailKey);
+            if (!empty($locales)) {
+                // Only locales whose emails.po is registered: this DAO
+                // method deletes the default row before it inserts.
+                $emailTemplateDao->installEmailTemplateLocaleData($templatesFile, $locales, false, $emailKey);
             }
         }
 

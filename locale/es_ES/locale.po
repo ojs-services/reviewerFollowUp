@@ -10,10 +10,10 @@ msgstr ""
 "Language: es_ES\n"
 
 msgid "plugins.generic.reviewerFollowUp.displayName"
-msgstr "Seguimiento de Revisores"
+msgstr "Seguimiento de Invitaciones y Revisiones"
 
 msgid "plugins.generic.reviewerFollowUp.description"
-msgstr "Envía recordatorios a los revisores que no han respondido a una invitación de revisión o no han completado su revisión, de forma manual o mediante reglas configurables, y registra cada envío."
+msgstr "Envía recordatorios manuales y automáticos a los revisores que no han respondido a la invitación de revisión o no han completado su revisión."
 
 msgid "plugins.generic.reviewerFollowUp.settings.intro"
 msgstr "Recuerda a los revisores que no han respondido a una invitación o no han enviado su revisión. Los recordatorios automáticos siguen las reglas siguientes; cada intento queda registrado."
@@ -127,7 +127,7 @@ msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "El modo de prueba necesita una dirección de correo de prueba válida."
 
 msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
-msgstr "Faltan las tablas de la base de datos de Reviewer Follow-Up. Se volverán a crear automáticamente; recargue la página e inténtelo de nuevo."
+msgstr "Faltan las tablas de la base de datos de Seguimiento de Invitaciones y Revisiones. Se volverán a crear automáticamente; recargue la página e inténtelo de nuevo."
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Elija una plantilla de correo válida para cada regla."
@@ -160,7 +160,7 @@ msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
 msgstr "Último recordatorio"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
-msgstr "enviado con Reviewer Follow-Up"
+msgstr "enviado con Seguimiento de Invitaciones y Revisiones"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
 msgstr "enviado con el enlace de recordatorio propio de OJS"
@@ -208,7 +208,7 @@ msgid "plugins.generic.reviewerFollowUp.error.notActive"
 msgstr "Esta asignación de revisión ya no está pendiente del revisor (rechazada, cancelada, completada o no pertenece a la ronda actual), por lo que no se puede enviar un recordatorio."
 
 msgid "plugins.generic.reviewerFollowUp.task.name"
-msgstr "Recordatorios automáticos de Reviewer Follow-Up"
+msgstr "Recordatorios automáticos de Seguimiento de Invitaciones y Revisiones"
 
 msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
 msgstr "Los recordatorios automáticos propios de OJS también están activados (Ajustes > Flujo de trabajo > Revisión). Los revisores podrían recibir dos recordatorios; considere desactivar uno."

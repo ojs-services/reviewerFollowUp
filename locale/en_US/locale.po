@@ -10,10 +10,10 @@ msgstr ""
 "Language: en_US\n"
 
 msgid "plugins.generic.reviewerFollowUp.displayName"
-msgstr "Reviewer Follow-Up"
+msgstr "Reviewer Invitation & Review Follow-Up"
 
 msgid "plugins.generic.reviewerFollowUp.description"
-msgstr "Send follow-up reminders to reviewers who have not answered a review invitation or not completed their review, manually or by configurable rules, and keep a log of every send."
+msgstr "Sends manual and automatic reminders to reviewers who have not answered a review invitation or have not completed their review."
 
 msgid "plugins.generic.reviewerFollowUp.settings.intro"
 msgstr "Reminds reviewers who have not answered an invitation or not submitted their review. Automatic reminders follow the rules below; every attempt is logged."
@@ -127,7 +127,7 @@ msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "Test mode needs a valid test email address."
 
 msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
-msgstr "The Reviewer Follow-Up database tables are missing. They will be recreated automatically; please reload the page and try again."
+msgstr "The Reviewer Invitation & Review Follow-Up database tables are missing. They will be recreated automatically; please reload the page and try again."
 
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Please choose a valid email template for every rule."
@@ -160,7 +160,7 @@ msgid "plugins.generic.reviewerFollowUp.modal.lastReminder"
 msgstr "Last reminder"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.plugin"
-msgstr "sent with Reviewer Follow-Up"
+msgstr "sent with Reviewer Invitation & Review Follow-Up"
 
 msgid "plugins.generic.reviewerFollowUp.modal.lastReminder.core"
 msgstr "sent with OJS's own Send Reminder link"
@@ -208,7 +208,7 @@ msgid "plugins.generic.reviewerFollowUp.error.notActive"
 msgstr "This review assignment is no longer waiting for the reviewer (declined, cancelled, completed or not in the current round), so no reminder can be sent."
 
 msgid "plugins.generic.reviewerFollowUp.task.name"
-msgstr "Reviewer Follow-Up automatic reminders"
+msgstr "Reviewer Invitation & Review Follow-Up automatic reminders"
 
 msgid "plugins.generic.reviewerFollowUp.settings.coreConflict"
 msgstr "OJS's own automatic review reminders are also switched on (Settings > Workflow > Review). Reviewers may receive two reminders; consider turning one of them off."

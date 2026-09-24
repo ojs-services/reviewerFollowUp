@@ -29,7 +29,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.invite.description"
-msgstr "Reviewer Follow-Up eklentisi tarafından, değerlendirme davetini yanıtlamamış hakemlere gönderilir (elle ya da otomatik). Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Hakemlik Davet-Değerlendirme Takibi eklentisi tarafından, değerlendirme davetini yanıtlamamış hakemlere gönderilir (elle ya da otomatik). Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.subject"
 msgstr "Değerlendirmeniz için nazik bir hatırlatma"
@@ -49,7 +49,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.description"
-msgstr "Reviewer Follow-Up eklentisi tarafından, değerlendirme isteğini kabul edip değerlendirmesini henüz göndermemiş hakemlere gönderilir (elle ya da otomatik). Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Hakemlik Davet-Değerlendirme Takibi eklentisi tarafından, değerlendirme isteğini kabul edip değerlendirmesini henüz göndermemiş hakemlere gönderilir (elle ya da otomatik). Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.subject"
 msgstr "Değerlendirme teslim tarihinize {$daysRemaining} gün kaldı"
@@ -67,7 +67,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.description"
-msgstr "Reviewer Follow-Up eklentisi tarafından, değerlendirme son tarihinden belirli gün önce otomatik gönderilir. Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Hakemlik Davet-Değerlendirme Takibi eklentisi tarafından, değerlendirme son tarihinden belirli gün önce otomatik gönderilir. Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.subject"
 msgstr "Değerlendirme davetimizi lütfen {$responseDueDate} tarihine kadar yanıtlayınız"
@@ -87,4 +87,4 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.description"
-msgstr "Reviewer Follow-Up eklentisi tarafından, davet yanıt son tarihinden belirli gün önce otomatik gönderilir. Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Hakemlik Davet-Değerlendirme Takibi eklentisi tarafından, davet yanıt son tarihinden belirli gün önce otomatik gönderilir. Değişkenler: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"

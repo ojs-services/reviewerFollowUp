@@ -4,7 +4,7 @@
  * Copyright (c) 2026 OJS Services
  * Distributed under the GNU GPL v3. For full terms see the file LICENSE.
  *
- * Reviewer Follow-Up settings form.
+ * Reviewer Invitation & Review Follow-Up settings form.
  *}
 <script>
 	$(function() {ldelim}

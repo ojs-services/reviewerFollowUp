@@ -29,7 +29,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.invite.description"
-msgstr "Sent by the Reviewer Follow-Up plugin to reviewers who have not answered a review invitation (manual or automatic). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Sent by the Reviewer Invitation & Review Follow-Up plugin to reviewers who have not answered a review invitation (manual or automatic). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.subject"
 msgstr "A friendly reminder about your review"
@@ -49,7 +49,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.review.description"
-msgstr "Sent by the Reviewer Follow-Up plugin to reviewers who accepted a review request but have not submitted the review yet (manual or automatic). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Sent by the Reviewer Invitation & Review Follow-Up plugin to reviewers who accepted a review request but have not submitted the review yet (manual or automatic). Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.subject"
 msgstr "Your review is due in {$daysRemaining} day(s)"
@@ -67,7 +67,7 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.dueSoon.description"
-msgstr "Sent automatically by the Reviewer Follow-Up plugin a set number of days before the review due date. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Sent automatically by the Reviewer Invitation & Review Follow-Up plugin a set number of days before the review due date. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.subject"
 msgstr "Please respond to our review invitation by {$responseDueDate}"
@@ -87,4 +87,4 @@ msgstr ""
 "{$editorialContactSignature}"
 
 msgid "plugins.generic.reviewerFollowUp.emails.responseDue.description"
-msgstr "Sent automatically by the Reviewer Follow-Up plugin a set number of days before the invitation response deadline. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"
+msgstr "Sent automatically by the Reviewer Invitation & Review Follow-Up plugin a set number of days before the invitation response deadline. Variables: {$reviewerName}, {$reviewerUserName}, {$submissionTitle}, {$submissionReviewUrl}, {$responseDueDate}, {$reviewDueDate}, {$daysRemaining}, {$passwordResetUrl}, {$contextName}, {$editorialContactSignature}"

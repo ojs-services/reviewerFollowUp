@@ -1,14 +1,14 @@
-# Reviewer Follow-Up (Hakem Takibi)
+# Reviewer Invitation & Review Follow-Up (Hakemlik Davet-Değerlendirme Takibi)
 
 Generic plugin for **OJS 3.3** (3.3.0-14 or newer). It reminds reviewers who have not answered a review invitation, or who accepted but have not submitted their review, manually from the reviewer list or automatically by rules, and logs every attempt.
 
-- Version 1.0.0.1 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
+- Version 1.0.0.2 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
 - Tested on OJS 3.3.0-22 (PHP 8.2 and PHP 7.4 syntax). Code targets PHP 7.3+.
 
 ## Installation
 
-1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-1_0_0_1.tar.gz`.
-2. Enable **Reviewer Follow-Up** in the Generic Plugins list.
+1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-1_0_0_2.tar.gz`.
+2. Enable **Reviewer Invitation & Review Follow-Up** in the Generic Plugins list.
 3. Optional: open its **Settings** to switch on automatic reminders.
 
 No `config.inc.php` change, server cron job or file-system access is required. Copying the folder to `plugins/generic/reviewerFollowUp` also works: the plugin creates its tables and email templates itself when it is enabled. Upgrades: use **Upgrade** on the plugin row with the new package.
@@ -57,6 +57,8 @@ Variables: `{$reviewerName}`, `{$reviewerUserName}`, `{$submissionTitle}`, `{$su
 ## Records
 
 Every attempt (sent, failed, skipped) is written to the plugin's own log; sent reminders also appear in the submission's Activity Log. "Sent" means the OJS mail system accepted the message; delivery to the inbox cannot be confirmed. The plugin never changes OJS's review assignment data. Its tables (`reviewer_followup_log`, `reviewer_followup_sent`) are kept when the plugin is disabled or removed.
+
+The internal plugin name stays `reviewerFollowUp` (folder, settings, tables, template keys).
 
 ## Translations
 
