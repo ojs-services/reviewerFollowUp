@@ -69,7 +69,9 @@ class ReviewerFollowUpSettingsForm extends Form
             return $this->isLaterThan($value, $this->getData('acceptDays1'));
         }));
 
-        $this->addCheck(new FormValidatorCustom($this, 'testEmail', FORM_VALIDATOR_OPTIONAL_VALUE, $prefix . 'testEmail', function ($value) {
+        // REQUIRED type so the callback also runs for an empty value; it
+        // only demands an address while test mode is on.
+        $this->addCheck(new FormValidatorCustom($this, 'testEmail', FORM_VALIDATOR_REQUIRED_VALUE, $prefix . 'testEmail', function ($value) {
             if (!$this->getData('testMode')) {
                 return true;
             }
