@@ -22,6 +22,9 @@ import('classes.submission.Submission'); // STATUS_QUEUED outside web requests
 
 class ReviewerFollowUpReminderService
 {
+    /** Log reason of sends made in test mode; excluded from cooldown and "last reminder". */
+    const REASON_TEST_MODE = 'test_mode';
+
     /** Fallback locale when the journal's primary locale has no template data (D-4). */
     const FALLBACK_LOCALE = 'en_US';
 
@@ -97,16 +100,17 @@ class ReviewerFollowUpReminderService
      * @param $submission Submission
      * @param $reviewAssignment ReviewAssignment
      * @param $templateKey string
+     * @param $withAccessKey boolean False in test mode: no access key is created
      * @return array|null ['subject', 'body', 'locale', 'params'] or null without template data
      */
-    public function prepare($context, $submission, $reviewAssignment, $templateKey)
+    public function prepare($context, $submission, $reviewAssignment, $templateKey, $withAccessKey = true)
     {
         $locale = $this->resolveLocale($context, $templateKey);
         if ($locale === null) {
             return null;
         }
         $mail = new SubmissionMailTemplate($submission, $templateKey, $locale, $context, false);
-        $params = $this->buildParams($context, $submission, $reviewAssignment);
+        $params = $this->buildParams($context, $submission, $reviewAssignment, $withAccessKey);
         $mail->setSubject($mail->getSubject());
         $mail->setBody($mail->getBody());
         $mail->assignParams($params);
@@ -154,7 +158,9 @@ class ReviewerFollowUpReminderService
         } elseif (!filter_var($reviewer->getEmail(), FILTER_VALIDATE_EMAIL)) {
             $skip = 'invalid_email';
         }
-        $prepared = $skip ? null : $this->prepare($context, $submission, $reviewAssignment, $templateKey);
+        $testMode = !empty($options['testEmail']);
+        // A test address must never receive a working one-click key for a real reviewer.
+        $prepared = $skip ? null : $this->prepare($context, $submission, $reviewAssignment, $templateKey, !$testMode);
         if (!$skip && !$prepared) {
             $skip = 'no_template_data';
         }
@@ -171,7 +177,7 @@ class ReviewerFollowUpReminderService
         $body = isset($options['body']) ? (string) $options['body'] : $prepared['body'];
         $recipient = $reviewer->getEmail();
         $recipientName = $reviewer->getFullName();
-        if (!empty($options['testEmail'])) {
+        if ($testMode) {
             $subject = '[TEST → ' . $recipient . '] ' . $subject;
             $recipient = $options['testEmail'];
             $recipientName = '';
@@ -195,7 +201,11 @@ class ReviewerFollowUpReminderService
         // which would start a session on the command line.
         $sent = $mail->send($triggerSource === 'manual' ? Application::get()->getRequest() : null);
         // "sent" means the OJS mail layer accepted the message, nothing more (guide I-10).
-        return $this->finish($log, $sent ? 'sent' : 'failed', $sent ? null : 'mail_layer_rejected');
+        // Test-mode rows are marked so they never count as real reminders.
+        if ($sent) {
+            return $this->finish($log, 'sent', $testMode ? self::REASON_TEST_MODE : null);
+        }
+        return $this->finish($log, 'failed', 'mail_layer_rejected');
     }
 
     /**
@@ -212,9 +222,10 @@ class ReviewerFollowUpReminderService
     /**
      * Template variables. Same sources as core ReviewReminder, plus
      * {$daysRemaining}.
+     * @param $withAccessKey boolean Create a one-click access key when the journal uses them
      * @return array
      */
-    protected function buildParams($context, $submission, $reviewAssignment)
+    protected function buildParams($context, $submission, $reviewAssignment, $withAccessKey = true)
     {
         $application = Application::get();
         $request = $application->getRequest();
@@ -222,7 +233,7 @@ class ReviewerFollowUpReminderService
         $reviewer = DAORegistry::getDAO('UserDAO')->getById($reviewAssignment->getReviewerId());
 
         $reviewUrlArgs = ['submissionId' => $reviewAssignment->getSubmissionId()];
-        if ($context->getData('reviewerAccessKeysEnabled')) {
+        if ($withAccessKey && $context->getData('reviewerAccessKeysEnabled')) {
             import('lib.pkp.classes.security.AccessKeyManager');
             $accessKeyManager = new AccessKeyManager();
             // Key lifetime is the typical review period plus four weeks, as in core.

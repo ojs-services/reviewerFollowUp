@@ -63,6 +63,7 @@
 			{fbvElement type="checkbox" id="onlyNewAssignments" checked=$onlyNewAssignments label="plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"}
 			{fbvElement type="checkbox" id="testMode" checked=$testMode label="plugins.generic.reviewerFollowUp.settings.testMode"}
 		{/fbvFormSection}
+		<p class="description">{translate key="plugins.generic.reviewerFollowUp.settings.testMode.note"}</p>
 		{fbvFormSection description="plugins.generic.reviewerFollowUp.settings.testEmail.description"}
 			{fbvElement type="email" id="testEmail" value=$testEmail label="plugins.generic.reviewerFollowUp.settings.testEmail" size=$fbvStyles.size.MEDIUM}
 		{/fbvFormSection}

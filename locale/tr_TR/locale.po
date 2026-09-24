@@ -279,6 +279,9 @@ msgstr "Atlanır: 3 günden fazla gecikmiş"
 msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
 msgstr "Bekliyor: bekleme süresi içinde hatırlatıldı"
 
+msgid "plugins.generic.reviewerFollowUp.settings.testMode.note"
+msgstr "Test modundaki gönderimler gerçek hakemlerin hatırlatmalarını etkilemez: gönderilmiş sayılmaz ve tek tık erişim anahtarı üretilmez."
+
 msgid "plugins.generic.reviewerFollowUp.status.sent"
 msgstr "Gönderildi"
 

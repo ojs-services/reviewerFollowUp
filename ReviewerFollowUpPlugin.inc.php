@@ -45,6 +45,9 @@ class ReviewerFollowUpPlugin extends GenericPlugin
         'response_due_before' => 'responseDueBeforeDays',
     ];
 
+    /** Send cap of a traffic run that cannot finish the response first. */
+    const TRAFFIC_SEND_LIMIT = 5;
+
     /** Component path of the manual reminder handler. */
     const HANDLER_COMPONENT = 'plugins.generic.reviewerFollowUp.controllers.ReviewerFollowUpHandler';
 
@@ -127,7 +130,12 @@ class ReviewerFollowUpPlugin extends GenericPlugin
         if ($scheduled || !is_a($request->getRouter(), 'PKPPageRouter') || !$request->getUser()) {
             return false;
         }
-        if (!$this->getRunner()->isTrafficRunDue()) {
+        $autoEnabledSomewhere = Illuminate\Database\Capsule\Manager::table('plugin_settings')
+            ->where('plugin_name', $this->getSettingsName())
+            ->where('setting_name', 'autoEnabled')
+            ->where('setting_value', '1')
+            ->exists();
+        if (!$autoEnabledSomewhere || !$this->getRunner()->isTrafficRunDue()) {
             return false;
         }
         $scheduled = true;
@@ -143,12 +151,16 @@ class ReviewerFollowUpPlugin extends GenericPlugin
      */
     public function runFromTraffic($workingDir)
     {
+        // Without fastcgi_finish_request the browser waits for this run, so
+        // keep it short; acron and CLI runs keep the full maxPerRun.
+        $sendLimit = self::TRAFFIC_SEND_LIMIT;
         if (function_exists('fastcgi_finish_request')) {
             fastcgi_finish_request();
+            $sendLimit = null;
         }
         chdir($workingDir);
         try {
-            $this->getRunner()->run('traffic');
+            $this->getRunner()->run('traffic', $sendLimit);
         } catch (Throwable $e) {
             error_log('[reviewerFollowUp] traffic run failed: ' . $e->getMessage());
         }

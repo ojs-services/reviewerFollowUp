@@ -75,6 +75,12 @@ class ReviewerFollowUpRuleEngine
         $reviewIds = array_map(function ($row) { return (int) $row->review_id; }, $rows);
         $logDao = DAORegistry::getDAO('ReviewerFollowUpLogDAO'); /* @var $logDao ReviewerFollowUpLogDAO */
         $claims = $logDao->getClaims($reviewIds);
+        if ($this->plugin->getFollowUpSetting($contextId, 'testMode')) {
+            // Test sends are not claimed; skip what already went to the test address today.
+            foreach ($logDao->getTestSendsToday($reviewIds) as $reviewId => $rules) {
+                $claims[$reviewId] = (isset($claims[$reviewId]) ? $claims[$reviewId] : []) + $rules;
+            }
+        }
         $lastSent = $logDao->getLastSentDates($reviewIds);
 
         $plan = [];

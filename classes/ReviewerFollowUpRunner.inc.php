@@ -34,10 +34,12 @@ class ReviewerFollowUpRunner
 
     /**
      * @param $source string acron, traffic or cron
+     * @param $sendLimit int|null Extra cap on sends per journal for this run
+     *   (traffic runs without fastcgi_finish_request); null = maxPerRun only
      * @return array|null Counts per journal, or null when another run holds the lock
      *   or (traffic) the last run is too recent.
      */
-    public function run($source)
+    public function run($source, $sendLimit = null)
     {
         if ($source === 'traffic' && !$this->isTrafficRunDue()) {
             return null;
@@ -54,7 +56,7 @@ class ReviewerFollowUpRunner
                 if (!$this->plugin->getSetting($contextId, 'enabled') || !$this->plugin->getFollowUpSetting($contextId, 'autoEnabled')) {
                     continue;
                 }
-                $counts = $this->runContext($context, $source);
+                $counts = $this->runContext($context, $source, $sendLimit);
                 $results[$contextId] = $counts;
                 $this->plugin->updateSetting($contextId, 'lastRunAt', Core::getCurrentDate(), 'string');
                 $this->plugin->updateSetting($contextId, 'lastRunSource', $source, 'string');
@@ -71,9 +73,10 @@ class ReviewerFollowUpRunner
     /**
      * @param $context Context
      * @param $source string
+     * @param $sendLimit int|null See run()
      * @return array ['sent' => n, 'failed' => n, 'skipped' => n, 'deferred' => n]
      */
-    public function runContext($context, $source)
+    public function runContext($context, $source, $sendLimit = null)
     {
         $this->plugin->import('classes.ReviewerFollowUpRuleEngine');
         $this->plugin->import('classes.ReviewerFollowUpReminderService');
@@ -84,6 +87,9 @@ class ReviewerFollowUpRunner
 
         $contextId = $context->getId();
         $maxPerRun = max(1, (int) $this->plugin->getFollowUpSetting($contextId, 'maxPerRun'));
+        if ($sendLimit !== null) {
+            $maxPerRun = min($maxPerRun, max(1, (int) $sendLimit));
+        }
         $testEmail = $this->plugin->getFollowUpSetting($contextId, 'testMode')
             ? (string) $this->plugin->getFollowUpSetting($contextId, 'testEmail')
             : '';
@@ -100,7 +106,15 @@ class ReviewerFollowUpRunner
                 $counts['deferred']++;
                 continue;
             }
-            $sentId = $logDao->claim($entry['reviewId'], $entry['ruleKey']);
+            if ($testEmail !== '' && $entry['action'] !== 'send') {
+                // Test mode consumes no real state: superseded/expired rules
+                // are neither claimed nor logged.
+                $counts['skipped']++;
+                continue;
+            }
+            // Test mode never claims (guide I-5 is about real reminders);
+            // repeats within the day are prevented by the test_mode log rows.
+            $sentId = $testEmail !== '' ? 0 : $logDao->claim($entry['reviewId'], $entry['ruleKey']);
             if ($sentId === null) {
                 continue; // Another run handled it first.
             }
@@ -145,7 +159,9 @@ class ReviewerFollowUpRunner
                     'reason' => substr('exception: ' . $e->getMessage(), 0, 255),
                 ])];
             }
-            $logDao->attachLog($sentId, $result['logId']);
+            if ($sentId) {
+                $logDao->attachLog($sentId, $result['logId']);
+            }
             $counts[$result['status']]++;
         }
         return $counts;

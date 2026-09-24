@@ -62,6 +62,7 @@ class ReviewerFollowUpLogDAO extends DAO
             return Capsule::table(self::TABLE)
                 ->where('review_id', (int) $reviewId)
                 ->where('status', 'sent')
+                ->where(self::realSendCondition())
                 ->max('date_created');
         });
     }
@@ -158,11 +159,49 @@ class ReviewerFollowUpLogDAO extends DAO
             return Capsule::table(self::TABLE)
                 ->whereIn('review_id', array_map('intval', $reviewIds))
                 ->where('status', 'sent')
+                ->where(self::realSendCondition())
                 ->selectRaw('review_id, MAX(date_created) AS last_sent')
                 ->groupBy('review_id')
                 ->pluck('last_sent', 'review_id')
                 ->all();
         });
+    }
+
+    /**
+     * Rules already sent in test mode today, so a test run does not repeat
+     * them on every run of the same day. Test sends are never claimed.
+     * @param $reviewIds array
+     * @return array review_id => [rule_key => true]
+     */
+    public function getTestSendsToday($reviewIds)
+    {
+        if (empty($reviewIds)) {
+            return [];
+        }
+        return $this->guard(function () use ($reviewIds) {
+            $sent = [];
+            $rows = Capsule::table(self::TABLE)
+                ->whereIn('review_id', array_map('intval', $reviewIds))
+                ->where('status', 'sent')
+                ->where('reason', 'test_mode')
+                ->where('date_created', '>=', date('Y-m-d') . ' 00:00:00')
+                ->get(['review_id', 'rule_key']);
+            foreach ($rows as $row) {
+                $sent[(int) $row->review_id][$row->rule_key] = true;
+            }
+            return $sent;
+        });
+    }
+
+    /**
+     * Sends that reached a real reviewer (not test mode).
+     * @return Closure
+     */
+    protected static function realSendCondition()
+    {
+        return function ($query) {
+            $query->whereNull('reason')->orWhere('reason', '<>', 'test_mode');
+        };
     }
 
     /**

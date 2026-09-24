@@ -36,14 +36,14 @@ Safeguards:
 - Nothing goes out when any reminder reached the reviewer in the last 24 hours (plugin or OJS's own link; adjustable).
 - A reminder more than 3 days late is skipped instead of sent.
 - At most 25 emails per run.
-- Test mode sends every automatic email to one address.
+- Test mode sends every automatic email to one address. Test sends never count as real reminders (no cooldown, the rule can still reach the reviewer later), are not repeated within the same day, and carry no one-click access key.
 
 The settings page shows the last run, a warning when OJS's own automatic review reminders are also on, a preview of what a run would send now (nothing is sent from it) and the latest 20 attempts.
 
 ### When do automatic reminders run?
 
 - **Acron** (OJS's built-in scheduler plugin, usually enabled) runs them once a day. After installing, enable the plugin once so Acron picks up the task.
-- If Acron is off, any logged-in visit to an OJS back-office page triggers a run at most once an hour.
+- If Acron is off, any logged-in visit to an OJS back-office page triggers a run at most once an hour (only when automatic reminders are on in at least one journal). Where the server cannot finish the page response first, such a run sends at most 5 emails.
 - Optional real cron: `php tools/runScheduledTasks.php plugins/generic/reviewerFollowUp/scheduledTasks.xml`
 
 Runs never overlap: the plugin holds a lock that expires by itself after 15 minutes if a run crashes.
@@ -80,7 +80,7 @@ OJS 3.3 (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıt
 - Son 24 saatte herhangi bir hatırlatma gittiyse beklenir.
 - 3 günden fazla gecikmiş hatırlatma gönderilmez.
 - Bir çalışmada en fazla 25 e-posta gider.
-- Test modu tüm otomatik e-postaları tek bir adrese yönlendirir.
+- Test modu tüm otomatik e-postaları tek bir adrese yönlendirir. Test gönderimleri gerçek hatırlatma sayılmaz, aynı gün tekrarlanmaz ve tek tık erişim anahtarı içermez.
 
 **Ne zaman çalışır:** Acron eklentisi günde bir kez çalıştırır; kurulumdan sonra eklentiyi bir kez etkinleştirin. Acron kapalıysa, oturum açmış bir kullanıcının açtığı her yönetim sayfası en fazla saatte bir çalışma başlatır. Çalışmalar üst üste binmez.
 

@@ -279,6 +279,9 @@ msgstr "Omitido: más de 3 días de retraso"
 msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
 msgstr "En espera: recordado dentro del periodo de espera"
 
+msgid "plugins.generic.reviewerFollowUp.settings.testMode.note"
+msgstr "Los envíos en modo de prueba no afectan a los recordatorios de los revisores reales: no se cuentan como enviados y no se crea ninguna clave de acceso directo."
+
 msgid "plugins.generic.reviewerFollowUp.status.sent"
 msgstr "Enviado"
 

@@ -279,6 +279,9 @@ msgstr "Skipped: more than 3 days late"
 msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
 msgstr "Waiting: reminded within the cooldown"
 
+msgid "plugins.generic.reviewerFollowUp.settings.testMode.note"
+msgstr "Test mode sends do not affect real reviewers' reminders: they are not counted as sent, and no one-click access key is created."
+
 msgid "plugins.generic.reviewerFollowUp.status.sent"
 msgstr "Sent"
 
