@@ -123,9 +123,28 @@ class ReviewerFollowUpRunner
                 continue;
             }
             $attempts++;
-            $result = $service->send($context, $submission, $reviewAssignment, $entry['templateKey'], $entry['ruleKey'], $source, [
-                'testEmail' => $testEmail,
-            ]);
+            try {
+                $result = $service->send($context, $submission, $reviewAssignment, $entry['templateKey'], $entry['ruleKey'], $source, [
+                    'testEmail' => $testEmail,
+                ]);
+            } catch (ReviewerFollowUpSchemaException $e) {
+                throw $e;
+            } catch (Throwable $e) {
+                // One broken candidate must not stop the run; it stays claimed
+                // and is logged as failed (no automatic retry).
+                error_log('[reviewerFollowUp] send failed for review ' . $entry['reviewId'] . ': ' . $e->getMessage());
+                $result = ['status' => 'failed', 'logId' => $logDao->insertLog([
+                    'context_id' => $contextId,
+                    'submission_id' => $entry['submissionId'],
+                    'review_id' => $entry['reviewId'],
+                    'reviewer_id' => $entry['reviewerId'],
+                    'rule_key' => $entry['ruleKey'],
+                    'template_key' => $entry['templateKey'],
+                    'trigger_source' => $source,
+                    'status' => 'failed',
+                    'reason' => substr('exception: ' . $e->getMessage(), 0, 255),
+                ])];
+            }
             $logDao->attachLog($sentId, $result['logId']);
             $counts[$result['status']]++;
         }
@@ -164,11 +183,12 @@ class ReviewerFollowUpRunner
     }
 
     /**
-     * Release the lock by moving it to now.
+     * Release the lock by moving it just into the past, so a run starting
+     * within the same second can take it (the UPDATE compares with "<").
      */
     public function releaseLock()
     {
-        $this->writeSiteSetting('runLockUntil', Core::getCurrentDate());
+        $this->writeSiteSetting('runLockUntil', Core::getCurrentDate(time() - 1));
     }
 
     /**

@@ -189,7 +189,11 @@ class ReviewerFollowUpReminderService
 
         $log['locale'] = $prepared['locale'];
         $log['recipient_email'] = $recipient;
-        $sent = $mail->send(Application::get()->getRequest());
+        // Pass the request only for manual sends (sender = current user in
+        // the email log). Automatic sends go without it, like core's cron
+        // task: SubmissionMailTemplate::log() calls $request->getUser(),
+        // which would start a session on the command line.
+        $sent = $mail->send($triggerSource === 'manual' ? Application::get()->getRequest() : null);
         // "sent" means the OJS mail layer accepted the message, nothing more (guide I-10).
         return $this->finish($log, $sent ? 'sent' : 'failed', $sent ? null : 'mail_layer_rejected');
     }

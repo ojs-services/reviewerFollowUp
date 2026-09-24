@@ -176,7 +176,7 @@ class ReviewerFollowUpRuleEngine
     }
 
     /**
-     * Active assignments of the journal (Sprint 0 report, Q-13): queued
+     * Active assignments of the journal: queued
      * submission in the review stage, current round, not declined,
      * cancelled or completed, reviewer account enabled. Honors
      * onlyNewAssignments (guide I-4).

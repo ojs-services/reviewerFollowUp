@@ -10,8 +10,8 @@
  * @ingroup plugins_generic_reviewerFollowUp
  *
  * @brief Per-journal settings: automatic rules, template per rule and
- *        safety settings. The status panel and dry-run preview are
- *        placeholders until the rule engine exists.
+ *        safety settings, plus a read-only status panel (last run, core
+ *        reminder conflict, dry-run preview, latest attempts).
  */
 
 import('lib.pkp.classes.form.Form');
