@@ -9,9 +9,10 @@
  * @class ReviewerFollowUpSettingsForm
  * @ingroup plugins_generic_reviewerFollowUp
  *
- * @brief Per-journal settings: automatic rules, template per rule and
- *        safety settings, plus a read-only status panel (last run, core
- *        reminder conflict, dry-run preview, latest attempts).
+ * @brief Per-journal settings: automatic rules and safety settings, plus a
+ *        read-only status panel (last run, core reminder conflict, upcoming
+ *        reminders, recently sent reminders). Each rule always uses the
+ *        plugin's own template (ReviewerFollowUpPlugin::getDefaultRuleTemplates()).
  */
 
 import('lib.pkp.classes.form.Form');
@@ -21,26 +22,14 @@ class ReviewerFollowUpSettingsForm extends Form
     /** Inclusive range for every day value (guide 3.4). */
     const DAYS_MIN = 0;
     const DAYS_MAX = 365;
-    const MAX_PER_RUN_MIN = 1;
-    const MAX_PER_RUN_MAX = 500;
     const COOLDOWN_MIN = 0;
     const COOLDOWN_MAX = 720;
-
-    /** Core templates offered next to ours, per reviewer state. */
-    const CORE_INVITE_TEMPLATES = ['REVIEW_REQUEST_REMIND_AUTO'];
-    const CORE_REVIEW_TEMPLATES = ['REVIEW_REMIND', 'REVIEW_REMIND_AUTO'];
-
-    /** Rules that target reviewers who have not answered the invitation yet. */
-    const INVITE_RULES = ['invite_1', 'invite_2', 'response_due_before'];
 
     /** @var ReviewerFollowUpPlugin */
     protected $plugin;
 
     /** @var int */
     protected $contextId;
-
-    /** @var array|null rule_key => [template key => label], built lazily */
-    protected $templateOptions = null;
 
     /**
      * Constructor
@@ -58,7 +47,6 @@ class ReviewerFollowUpSettingsForm extends Form
         foreach (ReviewerFollowUpPlugin::AUTO_RULES as $settingName) {
             $this->addRangeCheck($settingName, self::DAYS_MIN, self::DAYS_MAX);
         }
-        $this->addRangeCheck('maxPerRun', self::MAX_PER_RUN_MIN, self::MAX_PER_RUN_MAX);
         $this->addRangeCheck('cooldownHours', self::COOLDOWN_MIN, self::COOLDOWN_MAX);
 
         // The second reminder of a pair must come after the first one.
@@ -67,18 +55,6 @@ class ReviewerFollowUpSettingsForm extends Form
         }));
         $this->addCheck(new FormValidatorCustom($this, 'acceptDays2', FORM_VALIDATOR_OPTIONAL_VALUE, $prefix . 'acceptOrder', function ($value) {
             return $this->isLaterThan($value, $this->getData('acceptDays1'));
-        }));
-
-        // Attached to testMode, not testEmail: a REQUIRED validator on
-        // testEmail would make OJS mark the field required in the browser
-        // even with test mode off, and an OPTIONAL one skips empty values.
-        // An unchecked testMode is not posted, so the check only runs when on.
-        $this->addCheck(new FormValidatorCustom($this, 'testMode', FORM_VALIDATOR_OPTIONAL_VALUE, $prefix . 'testEmail', function ($value) {
-            return !$value || filter_var(trim((string) $this->getData('testEmail')), FILTER_VALIDATE_EMAIL) !== false;
-        }));
-
-        $this->addCheck(new FormValidatorCustom($this, 'ruleTemplates', FORM_VALIDATOR_REQUIRED_VALUE, $prefix . 'template', function ($value) {
-            return $this->isValidRuleTemplates($value);
         }));
 
         $this->addCheck(new FormValidatorPost($this));
@@ -126,68 +102,6 @@ class ReviewerFollowUpSettingsForm extends Form
     }
 
     /**
-     * @param $value mixed
-     * @return boolean
-     */
-    protected function isValidRuleTemplates($value)
-    {
-        if (!is_array($value)) {
-            return false;
-        }
-        $options = $this->getTemplateOptions();
-        foreach (ReviewerFollowUpPlugin::AUTO_RULES as $ruleKey => $settingName) {
-            if (!isset($value[$ruleKey]) || !array_key_exists($value[$ruleKey], $options[$ruleKey])) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /**
-     * Templates selectable for each rule: ours first, then the matching
-     * core templates that are installed.
-     * @return array rule_key => [template key => label]
-     */
-    public function getTemplateOptions()
-    {
-        if ($this->templateOptions !== null) {
-            return $this->templateOptions;
-        }
-
-        $inviteKeys = array_merge(['REVIEWER_FOLLOWUP_INVITE', 'REVIEWER_FOLLOWUP_RESPONSE_DUE'], self::CORE_INVITE_TEMPLATES);
-        $reviewKeys = array_merge(['REVIEWER_FOLLOWUP_REVIEW', 'REVIEWER_FOLLOWUP_DUE_SOON'], self::CORE_REVIEW_TEMPLATES);
-
-        $this->templateOptions = [];
-        foreach (ReviewerFollowUpPlugin::AUTO_RULES as $ruleKey => $settingName) {
-            $keys = in_array($ruleKey, self::INVITE_RULES) ? $inviteKeys : $reviewKeys;
-            $this->templateOptions[$ruleKey] = $this->buildTemplateLabels($keys);
-        }
-        return $this->templateOptions;
-    }
-
-    /**
-     * Label each installed template with its key and localized subject.
-     * @param $keys array
-     * @return array template key => label
-     */
-    protected function buildTemplateLabels($keys)
-    {
-        $emailTemplateService = Services::get('emailTemplate');
-        $labels = [];
-        foreach ($keys as $key) {
-            $template = $emailTemplateService->getByKey($this->contextId, $key);
-            if (!$template) {
-                continue;
-            }
-            $subject = (string) $template->getLocalizedData('subject');
-            $labels[$key] = $subject === ''
-                ? $key
-                : __('plugins.generic.reviewerFollowUp.settings.templateOption', ['key' => $key, 'subject' => $subject]);
-        }
-        return $labels;
-    }
-
-    /**
      * @copydoc Form::initData()
      */
     public function initData()
@@ -196,10 +110,6 @@ class ReviewerFollowUpSettingsForm extends Form
         foreach ($this->getSettingNames() as $name) {
             $data[$name] = $this->plugin->getFollowUpSetting($this->contextId, $name);
         }
-        $data['ruleTemplates'] = array_merge(
-            ReviewerFollowUpPlugin::getDefaultRuleTemplates(),
-            (array) $data['ruleTemplates']
-        );
         $this->_data = $data;
     }
 
@@ -210,10 +120,9 @@ class ReviewerFollowUpSettingsForm extends Form
     {
         $this->readUserVars($this->getSettingNames());
         // Unchecked checkboxes are not posted at all.
-        foreach (['autoEnabled', 'testMode', 'onlyNewAssignments'] as $name) {
+        foreach (['autoEnabled', 'onlyNewAssignments'] as $name) {
             $this->setData($name, (bool) $this->getData($name));
         }
-        $this->setData('testEmail', trim((string) $this->getData('testEmail')));
     }
 
     /**
@@ -225,7 +134,7 @@ class ReviewerFollowUpSettingsForm extends Form
         return array_merge(
             ['autoEnabled'],
             array_values(ReviewerFollowUpPlugin::AUTO_RULES),
-            ['ruleTemplates', 'maxPerRun', 'cooldownHours', 'testMode', 'testEmail', 'onlyNewAssignments']
+            ['cooldownHours', 'onlyNewAssignments']
         );
     }
 
@@ -235,15 +144,9 @@ class ReviewerFollowUpSettingsForm extends Form
     public function fetch($request, $template = null, $display = false)
     {
         $templateMgr = TemplateManager::getManager($request);
-        $rules = [];
-        foreach (ReviewerFollowUpPlugin::AUTO_RULES as $ruleKey => $settingName) {
-            $rules[$ruleKey] = __('plugins.generic.reviewerFollowUp.rule.' . $ruleKey);
-        }
         $autoEnabledAt = $this->plugin->getFollowUpSetting($this->contextId, 'autoEnabledAt');
         $templateMgr->assign([
             'pluginName' => $this->plugin->getName(),
-            'ruleLabels' => $rules,
-            'templateOptions' => $this->getTemplateOptions(),
             'autoEnabledAt' => $autoEnabledAt ?: null,
         ]);
         $templateMgr->assign($this->getStatusData());
@@ -251,8 +154,8 @@ class ReviewerFollowUpSettingsForm extends Form
     }
 
     /**
-     * Read-only status panel: last run, core reminder conflict, dry-run
-     * preview and the latest sends.
+     * Read-only status panel: last run, core reminder conflict, upcoming
+     * reminders (dry run) and the latest attempts.
      * @return array
      */
     protected function getStatusData()
@@ -301,15 +204,7 @@ class ReviewerFollowUpSettingsForm extends Form
         foreach (ReviewerFollowUpPlugin::AUTO_RULES as $settingName) {
             $plugin->updateSetting($contextId, $settingName, (int) $this->getData($settingName), 'int');
         }
-        $ruleTemplates = [];
-        foreach (ReviewerFollowUpPlugin::AUTO_RULES as $ruleKey => $settingName) {
-            $ruleTemplates[$ruleKey] = (string) $this->getData('ruleTemplates')[$ruleKey];
-        }
-        $plugin->updateSetting($contextId, 'ruleTemplates', $ruleTemplates, 'object');
-        $plugin->updateSetting($contextId, 'maxPerRun', (int) $this->getData('maxPerRun'), 'int');
         $plugin->updateSetting($contextId, 'cooldownHours', (int) $this->getData('cooldownHours'), 'int');
-        $plugin->updateSetting($contextId, 'testMode', (bool) $this->getData('testMode'), 'bool');
-        $plugin->updateSetting($contextId, 'testEmail', (string) $this->getData('testEmail'), 'string');
         $plugin->updateSetting($contextId, 'onlyNewAssignments', (bool) $this->getData('onlyNewAssignments'), 'bool');
 
         parent::execute(...$functionArgs);

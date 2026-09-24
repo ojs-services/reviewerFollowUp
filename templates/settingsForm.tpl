@@ -44,28 +44,18 @@
 		{/fbvFormSection}
 	{/fbvFormArea}
 
-	{* 2. Template per rule *}
+	{* 2. Templates: fixed per rule, edited under Settings > Workflow > Emails *}
 	{fbvFormArea id="reviewerFollowUpTemplates" title="plugins.generic.reviewerFollowUp.settings.templates.title"}
-		{fbvFormSection description="plugins.generic.reviewerFollowUp.settings.templates.description"}
-			{foreach from=$ruleLabels key=ruleKey item=ruleLabel}
-				{fbvElement type="select" id="ruleTemplates-$ruleKey" name="ruleTemplates[$ruleKey]" from=$templateOptions[$ruleKey] selected=$ruleTemplates[$ruleKey] translate=false label=$ruleLabel subLabelTranslate=false size=$fbvStyles.size.LARGE}
-			{/foreach}
-		{/fbvFormSection}
+		<p class="description">{translate key="plugins.generic.reviewerFollowUp.settings.templates.description"}</p>
 	{/fbvFormArea}
 
 	{* 3. Safety *}
 	{fbvFormArea id="reviewerFollowUpSafety" title="plugins.generic.reviewerFollowUp.settings.safety.title"}
 		{fbvFormSection}
-			{fbvElement type="text" id="maxPerRun" value=$maxPerRun label="plugins.generic.reviewerFollowUp.settings.maxPerRun" size=$fbvStyles.size.SMALL inline=true}
 			{fbvElement type="text" id="cooldownHours" value=$cooldownHours label="plugins.generic.reviewerFollowUp.settings.cooldownHours" size=$fbvStyles.size.SMALL inline=true}
 		{/fbvFormSection}
 		{fbvFormSection list=true}
 			{fbvElement type="checkbox" id="onlyNewAssignments" checked=$onlyNewAssignments label="plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"}
-			{fbvElement type="checkbox" id="testMode" checked=$testMode label="plugins.generic.reviewerFollowUp.settings.testMode"}
-		{/fbvFormSection}
-		<p class="description">{translate key="plugins.generic.reviewerFollowUp.settings.testMode.note"}</p>
-		{fbvFormSection description="plugins.generic.reviewerFollowUp.settings.testEmail.description"}
-			{fbvElement type="email" id="testEmail" value=$testEmail label="plugins.generic.reviewerFollowUp.settings.testEmail" size=$fbvStyles.size.MEDIUM}
 		{/fbvFormSection}
 	{/fbvFormArea}
 

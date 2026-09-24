@@ -19,6 +19,9 @@
 class ReviewerFollowUpRunner
 {
     const LOCK_MINUTES = 15;
+
+    /** Emails per journal and run; traffic runs may pass a lower limit. */
+    const MAX_PER_RUN = 50;
     const TRAFFIC_INTERVAL_MINUTES = 60;
 
     /** @var ReviewerFollowUpPlugin */
@@ -35,7 +38,7 @@ class ReviewerFollowUpRunner
     /**
      * @param $source string acron, traffic or cron
      * @param $sendLimit int|null Extra cap on sends per journal for this run
-     *   (traffic runs without fastcgi_finish_request); null = maxPerRun only
+     *   (traffic runs without fastcgi_finish_request); null = MAX_PER_RUN only
      * @return array|null Counts per journal, or null when another run holds the lock
      *   or (traffic) the last run is too recent.
      */
@@ -86,13 +89,10 @@ class ReviewerFollowUpRunner
         $reviewAssignmentDao = DAORegistry::getDAO('ReviewAssignmentDAO'); /* @var $reviewAssignmentDao ReviewAssignmentDAO */
 
         $contextId = $context->getId();
-        $maxPerRun = max(1, (int) $this->plugin->getFollowUpSetting($contextId, 'maxPerRun'));
+        $maxPerRun = self::MAX_PER_RUN;
         if ($sendLimit !== null) {
             $maxPerRun = min($maxPerRun, max(1, (int) $sendLimit));
         }
-        $testEmail = $this->plugin->getFollowUpSetting($contextId, 'testMode')
-            ? (string) $this->plugin->getFollowUpSetting($contextId, 'testEmail')
-            : '';
 
         $counts = ['sent' => 0, 'failed' => 0, 'skipped' => 0, 'deferred' => 0];
         $attempts = 0;
@@ -106,15 +106,7 @@ class ReviewerFollowUpRunner
                 $counts['deferred']++;
                 continue;
             }
-            if ($testEmail !== '' && $entry['action'] !== 'send') {
-                // Test mode consumes no real state: superseded/expired rules
-                // are neither claimed nor logged.
-                $counts['skipped']++;
-                continue;
-            }
-            // Test mode never claims (guide I-5 is about real reminders);
-            // repeats within the day are prevented by the test_mode log rows.
-            $sentId = $testEmail !== '' ? 0 : $logDao->claim($entry['reviewId'], $entry['ruleKey']);
+            $sentId = $logDao->claim($entry['reviewId'], $entry['ruleKey']);
             if ($sentId === null) {
                 continue; // Another run handled it first.
             }
@@ -138,9 +130,7 @@ class ReviewerFollowUpRunner
             }
             $attempts++;
             try {
-                $result = $service->send($context, $submission, $reviewAssignment, $entry['templateKey'], $entry['ruleKey'], $source, [
-                    'testEmail' => $testEmail,
-                ]);
+                $result = $service->send($context, $submission, $reviewAssignment, $entry['templateKey'], $entry['ruleKey'], $source);
             } catch (ReviewerFollowUpSchemaException $e) {
                 throw $e;
             } catch (Throwable $e) {
@@ -159,9 +149,7 @@ class ReviewerFollowUpRunner
                     'reason' => substr('exception: ' . $e->getMessage(), 0, 255),
                 ])];
             }
-            if ($sentId) {
-                $logDao->attachLog($sentId, $result['logId']);
-            }
+            $logDao->attachLog($sentId, $result['logId']);
             $counts[$result['status']]++;
         }
         return $counts;

@@ -152,7 +152,7 @@ class ReviewerFollowUpPlugin extends GenericPlugin
     public function runFromTraffic($workingDir)
     {
         // Without fastcgi_finish_request the browser waits for this run, so
-        // keep it short; acron and CLI runs keep the full maxPerRun.
+        // keep it short; acron and CLI runs keep the full per-run cap.
         $sendLimit = self::TRAFFIC_SEND_LIMIT;
         if (function_exists('fastcgi_finish_request')) {
             fastcgi_finish_request();
@@ -269,17 +269,14 @@ class ReviewerFollowUpPlugin extends GenericPlugin
             'acceptDays2' => 0,
             'dueBeforeDays' => 0,
             'responseDueBeforeDays' => 0,
-            'ruleTemplates' => self::getDefaultRuleTemplates(),
-            'maxPerRun' => 25,
             'cooldownHours' => 24,
-            'testMode' => false,
-            'testEmail' => '',
             'onlyNewAssignments' => true,
         ];
     }
 
     /**
-     * Default template for every automatic rule.
+     * Template of every automatic rule. Fixed: each rule uses the plugin's
+     * own template (editable under Settings > Workflow > Emails).
      * @return array rule_key => email template key
      */
     public static function getDefaultRuleTemplates()

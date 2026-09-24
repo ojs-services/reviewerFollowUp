@@ -62,10 +62,8 @@ class ReviewerFollowUpRuleEngine
         if (!array_filter($days)) {
             return [];
         }
-        $ruleTemplates = array_merge(
-            ReviewerFollowUpPlugin::getDefaultRuleTemplates(),
-            (array) $this->plugin->getFollowUpSetting($contextId, 'ruleTemplates')
-        );
+        // Fixed mapping; a stored ruleTemplates setting (1.0.0.0-1.0.0.4) is ignored.
+        $ruleTemplates = ReviewerFollowUpPlugin::getDefaultRuleTemplates();
         $cooldownHours = (int) $this->plugin->getFollowUpSetting($contextId, 'cooldownHours');
 
         $rows = $this->getActiveAssignments($contextId);
@@ -75,12 +73,6 @@ class ReviewerFollowUpRuleEngine
         $reviewIds = array_map(function ($row) { return (int) $row->review_id; }, $rows);
         $logDao = DAORegistry::getDAO('ReviewerFollowUpLogDAO'); /* @var $logDao ReviewerFollowUpLogDAO */
         $claims = $logDao->getClaims($reviewIds);
-        if ($this->plugin->getFollowUpSetting($contextId, 'testMode')) {
-            // Test sends are not claimed; skip what already went to the test address today.
-            foreach ($logDao->getTestSendsToday($reviewIds) as $reviewId => $rules) {
-                $claims[$reviewId] = (isset($claims[$reviewId]) ? $claims[$reviewId] : []) + $rules;
-            }
-        }
         $lastSent = $logDao->getLastSentDates($reviewIds);
 
         $plan = [];

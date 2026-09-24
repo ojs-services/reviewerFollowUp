@@ -64,7 +64,7 @@ class ReviewerFollowUpReminderForm extends Form
     {
         $service = new ReviewerFollowUpReminderService($this->plugin);
         // Same language rule as core's own email forms: the editor's interface language.
-        $prepared = $service->prepare($this->context, $this->submission, $this->reviewAssignment, $this->templateKey, true, AppLocale::getLocale());
+        $prepared = $service->prepare($this->context, $this->submission, $this->reviewAssignment, $this->templateKey, AppLocale::getLocale());
         $this->_data = [
             'subject' => $prepared ? $prepared['subject'] : '',
             'body' => $prepared ? $prepared['body'] : '',

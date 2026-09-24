@@ -42,16 +42,8 @@
 		<value>0</value>
 	</setting>
 	<setting type="int">
-		<name>maxPerRun</name>
-		<value>25</value>
-	</setting>
-	<setting type="int">
 		<name>cooldownHours</name>
 		<value>24</value>
-	</setting>
-	<setting type="bool">
-		<name>testMode</name>
-		<value>false</value>
 	</setting>
 	<setting type="bool">
 		<name>onlyNewAssignments</name>

@@ -37,7 +37,7 @@ msgid "plugins.generic.reviewerFollowUp.settings.group.invite"
 msgstr "Invitation not answered"
 
 msgid "plugins.generic.reviewerFollowUp.settings.group.accept"
-msgstr "Review accepted, not submitted"
+msgstr "Invitation accepted but review not yet submitted"
 
 msgid "plugins.generic.reviewerFollowUp.settings.group.due"
 msgstr "Review due date"
@@ -64,10 +64,7 @@ msgid "plugins.generic.reviewerFollowUp.settings.templates.title"
 msgstr "Email templates"
 
 msgid "plugins.generic.reviewerFollowUp.settings.templates.description"
-msgstr "Choose the email each rule sends. The plugin's templates can be edited under Settings > Workflow > Emails."
-
-msgid "plugins.generic.reviewerFollowUp.settings.templateOption"
-msgstr "{$key} — {$subject}"
+msgstr "Each reminder uses its own email template, installed with the plugin. To change the texts: Settings > Workflow > Emails (templates starting with REVIEWER_FOLLOWUP_)."
 
 msgid "plugins.generic.reviewerFollowUp.rule.manual"
 msgstr "Manual reminder"
@@ -79,10 +76,10 @@ msgid "plugins.generic.reviewerFollowUp.rule.invite_2"
 msgstr "Invitation not answered: second reminder"
 
 msgid "plugins.generic.reviewerFollowUp.rule.accept_1"
-msgstr "Review accepted, not submitted: first reminder"
+msgstr "Invitation accepted but review not yet submitted: first reminder"
 
 msgid "plugins.generic.reviewerFollowUp.rule.accept_2"
-msgstr "Review accepted, not submitted: second reminder"
+msgstr "Invitation accepted but review not yet submitted: second reminder"
 
 msgid "plugins.generic.reviewerFollowUp.rule.due_before"
 msgstr "Review due date approaching"
@@ -93,23 +90,11 @@ msgstr "Response deadline approaching"
 msgid "plugins.generic.reviewerFollowUp.settings.safety.title"
 msgstr "Safety"
 
-msgid "plugins.generic.reviewerFollowUp.settings.maxPerRun"
-msgstr "Maximum emails per run"
-
 msgid "plugins.generic.reviewerFollowUp.settings.cooldownHours"
 msgstr "Hours to wait after any reminder to the same reviewer"
 
 msgid "plugins.generic.reviewerFollowUp.settings.onlyNewAssignments"
 msgstr "Apply automatic rules only to review assignments created after automatic reminders were switched on (recommended)"
-
-msgid "plugins.generic.reviewerFollowUp.settings.testMode"
-msgstr "Test mode: send automatic reminders to the test address instead of the reviewer"
-
-msgid "plugins.generic.reviewerFollowUp.settings.testEmail"
-msgstr "Test email address"
-
-msgid "plugins.generic.reviewerFollowUp.settings.testEmail.description"
-msgstr "Required in test mode. The subject then starts with [TEST → reviewer's address]."
 
 msgid "plugins.generic.reviewerFollowUp.settings.status.title"
 msgstr "Status and preview"
@@ -123,14 +108,8 @@ msgstr "The second invitation reminder must come later than the first one, or be
 msgid "plugins.generic.reviewerFollowUp.settings.error.acceptOrder"
 msgstr "The second review reminder must come later than the first one, or be 0."
 
-msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
-msgstr "Test mode needs a valid test email address."
-
 msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
 msgstr "The Reviewer Invitation & Review Follow-Up database tables are missing. They will be recreated automatically; please reload the page and try again."
-
-msgid "plugins.generic.reviewerFollowUp.settings.error.template"
-msgstr "Please choose a valid email template for every rule."
 
 msgid "plugins.generic.reviewerFollowUp.action.sendReminder"
 msgstr "Send Reminder"
@@ -223,16 +202,16 @@ msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
 msgstr "Automatic reminders have not run yet."
 
 msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
-msgstr "If the reminders ran now"
+msgstr "Upcoming automatic reminders"
 
 msgid "plugins.generic.reviewerFollowUp.settings.preview.description"
-msgstr "Nothing is sent from this list. It uses the saved settings; save first to preview changes."
+msgstr "When automatic reminders next run, these reviewers will be emailed."
 
 msgid "plugins.generic.reviewerFollowUp.settings.preview.empty"
-msgstr "Nothing would be sent right now."
+msgstr "No reminders are waiting to be sent."
 
 msgid "plugins.generic.reviewerFollowUp.settings.recent.title"
-msgstr "Latest 20 attempts"
+msgstr "Recently sent reminders"
 
 msgid "plugins.generic.reviewerFollowUp.settings.recent.description"
 msgstr "\"Sent\" means the OJS mail system accepted the message."
@@ -278,9 +257,6 @@ msgstr "Skipped: more than 3 days late"
 
 msgid "plugins.generic.reviewerFollowUp.settings.action.cooldown"
 msgstr "Waiting: reminded within the cooldown"
-
-msgid "plugins.generic.reviewerFollowUp.settings.testMode.note"
-msgstr "Test mode sends do not affect real reviewers' reminders: they are not counted as sent, and no one-click access key is created."
 
 msgid "plugins.generic.reviewerFollowUp.status.sent"
 msgstr "Sent"

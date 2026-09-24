@@ -2,12 +2,12 @@
 
 Generic plugin for **OJS 3.3** (3.3.0-14 or newer). It reminds reviewers who have not answered a review invitation, or who accepted but have not submitted their review, manually from the reviewer list or automatically by rules, and logs every attempt.
 
-- Version 1.0.0.4 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
+- Version 1.0.0.5 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
 - Tested on OJS 3.3.0-22 (PHP 8.2 and PHP 7.4 syntax). Code targets PHP 7.3+.
 
 ## Installation
 
-1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-1_0_0_4.tar.gz`.
+1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-1_0_0_5.tar.gz`.
 2. Enable **Reviewer Invitation & Review Follow-Up** in the Generic Plugins list.
 3. Optional: open its **Settings** to switch on automatic reminders.
 
@@ -27,7 +27,7 @@ Per journal, in the plugin settings. Each value is in days, 0 turns the rule off
 |---|---|
 | Invitation not answered: first / second reminder | X / Y days after the invitation |
 | Days before the response deadline | the response deadline is that many days away |
-| Review accepted, not submitted: first / second reminder | X / Y days after acceptance |
+| Invitation accepted but review not yet submitted: first / second reminder | X / Y days after acceptance |
 | Days before the review due date | the due date is that many days away (`{$daysRemaining}` in the template) |
 
 Safeguards:
@@ -35,22 +35,20 @@ Safeguards:
 - Each rule is sent at most once per assignment.
 - Nothing goes out when any reminder reached the reviewer in the last 24 hours (plugin or OJS's own link; adjustable).
 - A reminder more than 3 days late is skipped instead of sent.
-- At most 25 emails per run.
-- Test mode sends every automatic email to one address. Test sends never count as real reminders (no cooldown, the rule can still reach the reviewer later), are not repeated within the same day, and carry no one-click access key.
 
-The settings page shows the last run, a warning when OJS's own automatic review reminders are also on, a preview of what a run would send now (nothing is sent from it) and the latest 20 attempts.
+The settings page shows the last run, a warning when OJS's own automatic review reminders are also on, the upcoming automatic reminders (who will be emailed on the next run) and the recently sent reminders.
 
 ### When do automatic reminders run?
 
 - **Acron** (OJS's built-in scheduler plugin, usually enabled) runs them once a day. After installing, enable the plugin once so Acron picks up the task.
-- If Acron is off, any logged-in visit to an OJS back-office page triggers a run at most once an hour (only when automatic reminders are on in at least one journal). Where the server cannot finish the page response first, such a run sends at most 5 emails.
+- If Acron is off, any logged-in visit to an OJS back-office page triggers a run at most once an hour (only when automatic reminders are on in at least one journal).
 - Optional real cron: `php tools/runScheduledTasks.php plugins/generic/reviewerFollowUp/scheduledTasks.xml`
 
 Runs never overlap: the plugin holds a lock that expires by itself after 15 minutes if a run crashes.
 
 ## Email templates
 
-`REVIEWER_FOLLOWUP_INVITE`, `REVIEWER_FOLLOWUP_REVIEW`, `REVIEWER_FOLLOWUP_DUE_SOON`, `REVIEWER_FOLLOWUP_RESPONSE_DUE`, editable under Settings → Workflow → Emails. Each rule can also use a matching OJS template (`REVIEW_REQUEST_REMIND_AUTO`, `REVIEW_REMIND`, `REVIEW_REMIND_AUTO`). Language, as in OJS's own email forms: a manual reminder is prepared in the editor's interface language; automatic reminders use the journal's primary language. If the template has no text in that language, the journal's primary language and then English are used.
+`REVIEWER_FOLLOWUP_INVITE`, `REVIEWER_FOLLOWUP_REVIEW`, `REVIEWER_FOLLOWUP_DUE_SOON`, `REVIEWER_FOLLOWUP_RESPONSE_DUE`, editable under Settings → Workflow → Emails. Each reminder always uses the plugin's own template: invitation reminders `REVIEWER_FOLLOWUP_INVITE`, review reminders `REVIEWER_FOLLOWUP_REVIEW`, "due date approaching" `REVIEWER_FOLLOWUP_DUE_SOON`, "response deadline approaching" `REVIEWER_FOLLOWUP_RESPONSE_DUE`. Language, as in OJS's own email forms: a manual reminder is prepared in the editor's interface language; automatic reminders use the journal's primary language. If the template has no text in that language, the journal's primary language and then English are used.
 
 Variables: `{$reviewerName}`, `{$reviewerUserName}`, `{$submissionTitle}`, `{$submissionReviewUrl}`, `{$responseDueDate}`, `{$reviewDueDate}`, `{$daysRemaining}`, `{$passwordResetUrl}`, `{$contextName}`, `{$editorialContactSignature}`. With one-click reviewer access enabled in the journal, the review link carries an access key (as in OJS).
 
@@ -76,17 +74,15 @@ OJS 3.3 (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıt
 
 **OJS'in kendi "Send Reminder" bağlantısından farkı:** OJS bağlantısı yalnızca süre geçtikten sonra görünür ve daveti yanıtlamamış hakeme de "değerlendirmeyi kabul ettiniz" metnini gönderir. Bu eklentinin butonu atama açık olduğu sürece kullanılabilir ve doğru metni seçer. OJS bağlantısına dokunulmaz.
 
-**Otomatik hatırlatmalar (varsayılan kapalı):** davetten X/Y gün sonra, yanıt son tarihinden önce, kabulden X/Y gün sonra, değerlendirme son tarihinden Z gün önce (0 = kapalı).
+**Otomatik hatırlatmalar (varsayılan kapalı):** davetten X/Y gün sonra, yanıt son tarihinden önce, davet kabul edildi ancak değerlendirme henüz gönderilmediyse kabulden X/Y gün sonra, değerlendirme son tarihinden Z gün önce (0 = kapalı).
 - Yalnızca otomatik hatırlatma açıldıktan sonraki atamalara uygulanır.
 - Aynı kural aynı atamaya bir kez gider.
 - Son 24 saatte herhangi bir hatırlatma gittiyse beklenir.
 - 3 günden fazla gecikmiş hatırlatma gönderilmez.
-- Bir çalışmada en fazla 25 e-posta gider.
-- Test modu tüm otomatik e-postaları tek bir adrese yönlendirir. Test gönderimleri gerçek hatırlatma sayılmaz, aynı gün tekrarlanmaz ve tek tık erişim anahtarı içermez.
 
 **Ne zaman çalışır:** Acron eklentisi günde bir kez çalıştırır; kurulumdan sonra eklentiyi bir kez etkinleştirin. Acron kapalıysa, oturum açmış bir kullanıcının açtığı her yönetim sayfası en fazla saatte bir çalışma başlatır. Çalışmalar üst üste binmez.
 
-**Ayarlar sayfası:** son çalışma, OJS'in kendi otomatik hatırlatmaları da açıksa çift e-posta uyarısı, "şimdi çalışsa kime gider" önizlemesi (hiçbir şey göndermez) ve son 20 deneme.
+**Ayarlar sayfası:** son çalışma, OJS'in kendi otomatik hatırlatmaları da açıksa çift e-posta uyarısı, sıradaki otomatik hatırlatmalar (bir sonraki çalışmada kimlere gideceği) ve son gönderilen hatırlatmalar. Her hatırlatma eklentiyle kurulan kendi e-posta şablonunu kullanır; metinler Ayarlar > İş Akışı > E-postalar ekranından (REVIEWER_FOLLOWUP_ ile başlayan şablonlar) değiştirilir.
 
 **Dil:** OJS'in kendi e-posta formlarında olduğu gibi, elle gönderilen hatırlatma editörün arayüz dilinde hazırlanır; otomatik hatırlatmalar derginin birincil dilinde gider. Şablonun o dilde metni yoksa derginin birincil dili, o da yoksa İngilizce kullanılır.
 
