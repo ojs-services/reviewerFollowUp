@@ -15,7 +15,8 @@
  * Sprint 1 (skeleton) scope:
  *   - install path: Laravel migration + email templates via Installer::postInstall
  *   - self-heal in register()/setEnabled() for file-copy installs and
- *     upgrades without the installer (guarded by the schemaStamp setting)
+ *     upgrades without the installer (guarded by the schemaStamp setting,
+ *     which the DAOs clear when a table turns out to be missing)
  *   - per-journal settings form
  *   - AcronPlugin::parseCronTab registered unconditionally as a no-op
  *
@@ -65,6 +66,9 @@ class ReviewerFollowUpPlugin extends GenericPlugin
         // acron rebuilds its crontab from a site-level request, where this
         // plugin may look disabled. The callback itself decides.
         HookRegistry::register('AcronPlugin::parseCronTab', [$this, 'callbackParseCronTab']);
+
+        $this->import('classes.ReviewerFollowUpLogDAO');
+        DAORegistry::registerDAO('ReviewerFollowUpLogDAO', new ReviewerFollowUpLogDAO());
 
         if ($this->getEnabled($mainContextId)) {
             $this->selfHeal();
@@ -257,15 +261,16 @@ class ReviewerFollowUpPlugin extends GenericPlugin
     }
 
     /**
-     * Make sure the plugin tables, its email templates and their locale
-     * data exist. OJS 3.3 only installs these through Installer::postInstall
-     * (upload install, or upgrade with upgrade.xml), so file-copy installs
-     * and some upgrade paths would otherwise run without them.
+     * Make sure the plugin tables, its email templates, their locale data
+     * and the plugin's `versions` row exist. OJS 3.3 only installs these
+     * through Installer::postInstall (upload install, or upgrade with
+     * upgrade.xml), so file-copy installs and some upgrade paths would
+     * otherwise run without them.
      *
      * Cheap when nothing changed: if the site-level schemaStamp (one indexed
-     * query, bypassing the settings cache) equals the
-     * packaged release, nothing is checked at all. The stamp is only written
-     * after every step succeeded, so a failed heal is retried next request.
+     * query, bypassing the settings cache) equals the packaged release,
+     * nothing is checked at all. The stamp is only written after every step
+     * succeeded, so a failed heal is retried next request.
      *
      * @return boolean True when the schema is (now) in place.
      */
@@ -298,10 +303,44 @@ class ReviewerFollowUpPlugin extends GenericPlugin
             $ok = false;
         }
 
+        try {
+            $this->installMissingVersionRow();
+        } catch (Throwable $e) {
+            error_log('[reviewerFollowUp] version row install failed: ' . $e->getMessage());
+            $ok = false;
+        }
+
         if ($ok) {
             $this->updateSetting(CONTEXT_SITE, self::SETTING_SCHEMA_STAMP, $version, 'string');
         }
         return $ok;
+    }
+
+    /**
+     * Force the next enabled request to run the self-heal (guide D-20).
+     * Called by the plugin DAOs when a table turns out to be missing.
+     */
+    public static function invalidateSchemaStamp()
+    {
+        $pluginSettingsDao = DAORegistry::getDAO('PluginSettingsDAO'); /* @var $pluginSettingsDao PluginSettingsDAO */
+        $pluginSettingsDao->deleteSetting(CONTEXT_SITE, strtolower_codesafe(__CLASS__), self::SETTING_SCHEMA_STAMP);
+    }
+
+    /**
+     * A file-copy install has no row in `versions`, so a later "Upgrade"
+     * from the plugin grid would refuse to run (guide D-18). Write it with
+     * the same core calls as PluginHelper::installPlugin(); never touch an
+     * existing row.
+     */
+    protected function installMissingVersionRow()
+    {
+        $versionDao = DAORegistry::getDAO('VersionDAO'); /* @var $versionDao VersionDAO */
+        if ($versionDao->getCurrentVersion('plugins.' . $this->getCategory(), basename($this->getPluginPath()), true)) {
+            return;
+        }
+        import('lib.pkp.classes.site.VersionCheck');
+        $versionInfo = VersionCheck::parseVersionXML($this->getPluginPath() . '/version.xml');
+        $versionDao->insertVersion($versionInfo['version'], true);
     }
 
     /**

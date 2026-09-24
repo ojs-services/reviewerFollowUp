@@ -129,5 +129,8 @@ msgstr "El segundo recordatorio de revisión debe ser posterior al primero o ser
 msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "El modo de prueba necesita una dirección de correo de prueba válida."
 
+msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
+msgstr "Faltan las tablas de la base de datos de Reviewer Follow-Up. Se volverán a crear automáticamente; recargue la página e inténtelo de nuevo."
+
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Elija una plantilla de correo válida para cada regla."

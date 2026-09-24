@@ -129,5 +129,8 @@ msgstr "The second review reminder must come later than the first one, or be 0."
 msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "Test mode needs a valid test email address."
 
+msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
+msgstr "The Reviewer Follow-Up database tables are missing. They will be recreated automatically; please reload the page and try again."
+
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Please choose a valid email template for every rule."

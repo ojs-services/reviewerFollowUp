@@ -129,5 +129,8 @@ msgstr "İkinci değerlendirme hatırlatması ilkinden daha sonra olmalı ya da 
 msgid "plugins.generic.reviewerFollowUp.settings.error.testEmail"
 msgstr "Test modu için geçerli bir test e-posta adresi gerekir."
 
+msgid "plugins.generic.reviewerFollowUp.error.schemaMissing"
+msgstr "Hakem Takibi veritabanı tabloları bulunamadı. Tablolar otomatik olarak yeniden oluşturulacak; lütfen sayfayı yenileyip tekrar deneyin."
+
 msgid "plugins.generic.reviewerFollowUp.settings.error.template"
 msgstr "Lütfen her kural için geçerli bir e-posta şablonu seçin."
