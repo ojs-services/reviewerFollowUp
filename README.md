@@ -60,7 +60,7 @@ The internal plugin name stays `reviewerFollowUp` (folder, settings, tables, tem
 
 ## Translations
 
-English, Turkish, Spanish. **The Spanish texts are waiting for Kerim's approval** (translated by the developer, not yet reviewed).
+English, Turkish, Spanish.
 
 ---
 
@@ -88,4 +88,6 @@ OJS 3.3 (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıt
 
 **Kayıt:** "Gönderildi", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir. Gönderilen hatırlatmalar gönderinin Etkinlik Kaydı'nda da görünür. Eklenti OJS'in hakem atama verisini hiç değiştirmez.
 
-**İspanyolca çeviriler (`es_ES`) Kerim onayı bekliyor.**
+---
+
+Developed by OJS Services — https://ojs-services.com · info@ojs-services.com
