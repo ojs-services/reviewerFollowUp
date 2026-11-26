@@ -1,2 +1,9 @@
 docs/
 *.tar.gz
+.env
+*.log
+*.sql
+*.sqlite
+.DS_Store
+node_modules/
+vendor/

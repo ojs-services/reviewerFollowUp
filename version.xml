@@ -10,15 +10,15 @@
   * Plugin version information.
   *
   * Compatibility: OJS 3.3.0-14 or newer (3.3.0.x series only).
-  * The 3.3 pluginVersion.dtd has no <compatibility> element, so the
-  * supported range is declared here, in README.md and in the Plugin
-  * Gallery entry.
   -->
 <version>
 	<application>reviewerFollowUp</application>
 	<type>plugins.generic</type>
-	<release>1.0.0.5</release>
-	<date>2026-09-24</date>
+	<release>1.0.0.6</release>
+	<date>2026-11-26</date>
 	<lazy-load>1</lazy-load>
 	<class>ReviewerFollowUpPlugin</class>
+	<compatibility application="ojs2">
+		<version>3.3.0.x</version>
+	</compatibility>
 </version>

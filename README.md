@@ -1,13 +1,15 @@
-# Reviewer Invitation & Review Follow-Up (Hakemlik Davet-Değerlendirme Takibi)
+# Reviewer Invitation & Review Follow-Up
+
+**English** · [Türkçe](README_TR.md)
 
 Generic plugin for **OJS 3.3** (3.3.0-14 or newer). It reminds reviewers who have not answered a review invitation, or who accepted but have not submitted their review, manually from the reviewer list or automatically by rules, and logs every attempt.
 
-- Version 1.0.0.5 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
+- Version 1.0.0.6 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
 - Tested on OJS 3.3.0-22 (PHP 8.2 and PHP 7.4 syntax). Code targets PHP 7.3+.
 
 ## Installation
 
-1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-1_0_0_5.tar.gz`.
+1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-ojs3.3-1.0.0.6.tar.gz`.
 2. Enable **Reviewer Invitation & Review Follow-Up** in the Generic Plugins list.
 3. Optional: open its **Settings** to switch on automatic reminders.
 
@@ -60,33 +62,9 @@ The internal plugin name stays `reviewerFollowUp` (folder, settings, tables, tem
 
 ## Translations
 
-English, Turkish, Spanish.
+English, Turkish, Spanish. In any other interface language the plugin's texts appear in English.
 
----
-
-## Türkçe
-
-OJS 3.3 (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıtlamamış ya da kabul edip değerlendirmesini göndermemiş hakemlere hatırlatma gönderir: hakem listesinden elle ya da kurallarla otomatik. Her denemeyi kayda alır. OJS 3.3.0-22'de test edildi.
-
-**Kurulum:** Ayarlar → Web Sitesi → Eklentiler → Yeni Eklenti Yükle, ardından Genel Eklentiler listesinden etkinleştirin. `config.inc.php` değişikliği, sunucu cron'u ya da dosya erişimi gerekmez.
-
-**Elle hatırlatma:** Değerlendirme aşamasında hakem satırını açın (▸) → **Hatırlatma Gönder**. Buton yalnızca hâlâ hakemi bekleyen atamalarda görünür (reddedilmemiş, iptal edilmemiş, tamamlanmamış, güncel turda). Şablon hakemin durumuna göre seçilir, konu ve metin düzenlenebilir. Devre dışı hakem hesaplarına gönderilmez. Yetki, OJS'in kendi hakem araçlarıyla aynıdır.
-
-**OJS'in kendi "Send Reminder" bağlantısından farkı:** OJS bağlantısı yalnızca süre geçtikten sonra görünür ve daveti yanıtlamamış hakeme de "değerlendirmeyi kabul ettiniz" metnini gönderir. Bu eklentinin butonu atama açık olduğu sürece kullanılabilir ve doğru metni seçer. OJS bağlantısına dokunulmaz.
-
-**Otomatik hatırlatmalar (varsayılan kapalı):** davetten X/Y gün sonra, yanıt son tarihinden önce, davet kabul edildi ancak değerlendirme henüz gönderilmediyse kabulden X/Y gün sonra, değerlendirme son tarihinden Z gün önce (0 = kapalı).
-- Yalnızca otomatik hatırlatma açıldıktan sonraki atamalara uygulanır.
-- Aynı kural aynı atamaya bir kez gider.
-- Son 24 saatte herhangi bir hatırlatma gittiyse beklenir.
-- 3 günden fazla gecikmiş hatırlatma gönderilmez.
-
-**Ne zaman çalışır:** Acron eklentisi günde bir kez çalıştırır; kurulumdan sonra eklentiyi bir kez etkinleştirin. Acron kapalıysa, oturum açmış bir kullanıcının açtığı her yönetim sayfası en fazla saatte bir çalışma başlatır. Çalışmalar üst üste binmez.
-
-**Ayarlar sayfası:** son çalışma, OJS'in kendi otomatik hatırlatmaları da açıksa çift e-posta uyarısı, sıradaki otomatik hatırlatmalar (bir sonraki çalışmada kimlere gideceği) ve son gönderilen hatırlatmalar. Her hatırlatma eklentiyle kurulan kendi e-posta şablonunu kullanır; metinler Ayarlar > İş Akışı > E-postalar ekranından (REVIEWER_FOLLOWUP_ ile başlayan şablonlar) değiştirilir.
-
-**Dil:** OJS'in kendi e-posta formlarında olduğu gibi, elle gönderilen hatırlatma editörün arayüz dilinde hazırlanır; otomatik hatırlatmalar derginin birincil dilinde gider. Şablonun o dilde metni yoksa derginin birincil dili, o da yoksa İngilizce kullanılır.
-
-**Kayıt:** "Gönderildi", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir. Gönderilen hatırlatmalar gönderinin Etkinlik Kaydı'nda da görünür. Eklenti OJS'in hakem atama verisini hiç değiştirmez.
+Changes: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
