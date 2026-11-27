@@ -4,12 +4,12 @@
 
 Generic plugin for **OJS 3.3** (3.3.0-14 or newer). It reminds reviewers who have not answered a review invitation, or who accepted but have not submitted their review, manually from the reviewer list or automatically by rules, and logs every attempt.
 
-- Version 1.0.0.6 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
+- Version 1.0.0.7 · License GNU GPL v3 (`LICENSE`) · Author: OJS Services <info@ojs-services.com>
 - Tested on OJS 3.3.0-22 (PHP 8.2 and PHP 7.4 syntax). Code targets PHP 7.3+.
 
 ## Installation
 
-1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-ojs3.3-1.0.0.6.tar.gz`.
+1. Settings → Website → Plugins → **Upload a New Plugin**, choose `reviewerFollowUp-ojs3.3-1.0.0.7.tar.gz`.
 2. Enable **Reviewer Invitation & Review Follow-Up** in the Generic Plugins list.
 3. Optional: open its **Settings** to switch on automatic reminders.
 
@@ -38,7 +38,7 @@ Safeguards:
 - Nothing goes out when any reminder reached the reviewer in the last 24 hours (plugin or OJS's own link; adjustable).
 - A reminder more than 3 days late is skipped instead of sent.
 
-The settings page shows the last run, a warning when OJS's own automatic review reminders are also on, the upcoming automatic reminders (who will be emailed on the next run) and the recently sent reminders.
+The settings page shows this journal's last automatic run (time and counts), a warning when OJS's own automatic review reminders are also on, the upcoming automatic reminders (who will be emailed on the next run) and the recently sent reminders.
 
 ### When do automatic reminders run?
 

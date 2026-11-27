@@ -163,9 +163,13 @@ class ReviewerFollowUpSettingsForm extends Form
         $context = Services::get('context')->get($this->contextId);
         $counts = $this->plugin->getSetting($this->contextId, 'lastRunCounts');
         $data = [
-            'lastRunAt' => $this->plugin->readSiteSetting('lastRunAt'),
-            'lastRunSource' => $this->plugin->readSiteSetting('lastRunSource'),
+            // Date, source and counts all come from this journal's own last
+            // automatic run, so they always belong together. (The site-level
+            // run time is only used internally to space out traffic runs.)
+            'lastRunAt' => $this->plugin->getSetting($this->contextId, 'lastRunAt') ?: null,
+            'lastRunSource' => $this->plugin->getSetting($this->contextId, 'lastRunSource') ?: null,
             'lastRunCounts' => is_array($counts) ? $counts : null,
+            'autoActive' => (bool) $this->plugin->getFollowUpSetting($this->contextId, 'autoEnabled'),
             'coreReminderConflict' => (int) $context->getData('numDaysBeforeInviteReminder') > 0
                 || (int) $context->getData('numDaysBeforeSubmitReminder') > 0,
             'previewRows' => [],

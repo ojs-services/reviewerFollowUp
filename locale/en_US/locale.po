@@ -201,6 +201,9 @@ msgstr "This journal: sent {$sent}, failed {$failed}, skipped {$skipped}, deferr
 msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
 msgstr "Automatic reminders have not run yet."
 
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.autoOff"
+msgstr "Automatic reminders are off for this journal, so nothing is sent automatically."
+
 msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
 msgstr "Upcoming automatic reminders"
 

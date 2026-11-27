@@ -201,6 +201,9 @@ msgstr "Esta revista: enviados {$sent}, fallidos {$failed}, omitidos {$skipped},
 msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
 msgstr "Los recordatorios automáticos aún no se han ejecutado."
 
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.autoOff"
+msgstr "Los recordatorios automáticos están desactivados en esta revista, así que no se envía nada automáticamente."
+
 msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
 msgstr "Próximos recordatorios automáticos"
 

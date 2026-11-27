@@ -76,6 +76,9 @@
 			{else}
 				{translate key="plugins.generic.reviewerFollowUp.settings.lastRun.never"}
 			{/if}
+			{if !$autoActive}
+				{translate key="plugins.generic.reviewerFollowUp.settings.lastRun.autoOff"}
+			{/if}
 		</p>
 
 		<h4>{translate key="plugins.generic.reviewerFollowUp.settings.preview.title"}</h4>

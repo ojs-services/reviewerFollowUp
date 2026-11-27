@@ -201,6 +201,9 @@ msgstr "Bu dergi: gönderilen {$sent}, başarısız {$failed}, atlanan {$skipped
 msgid "plugins.generic.reviewerFollowUp.settings.lastRun.never"
 msgstr "Otomatik hatırlatmalar henüz çalışmadı."
 
+msgid "plugins.generic.reviewerFollowUp.settings.lastRun.autoOff"
+msgstr "Bu dergide otomatik hatırlatmalar kapalı; otomatik e-posta gönderilmez."
+
 msgid "plugins.generic.reviewerFollowUp.settings.preview.title"
 msgstr "Sıradaki otomatik hatırlatmalar"
 

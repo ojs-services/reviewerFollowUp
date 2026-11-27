@@ -2,6 +2,11 @@
 
 All notable changes to Reviewer Invitation & Review Follow-Up (`reviewerFollowUp`).
 
+## 1.0.0.7 — 2026-11-27 — OJS 3.3
+
+- Settings status panel: the last-run time now belongs to this journal, like the counts next to it (it used to show the site-wide run time).
+- The panel says when automatic reminders are off for this journal.
+
 ## 1.0.0.6 — 2026-11-26 — OJS 3.3
 
 - Interface languages without a translation now show the plugin's texts in English instead of raw keys.

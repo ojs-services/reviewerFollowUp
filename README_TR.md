@@ -4,12 +4,12 @@
 
 **OJS 3.3** (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıtlamamış ya da daveti kabul edip değerlendirmesini göndermemiş hakemlere hatırlatma gönderir: hakem listesinden elle ya da kurallarla otomatik. Her denemeyi kayda alır.
 
-- Sürüm 1.0.0.6 · Lisans GNU GPL v3 (`LICENSE`) · Geliştirici: OJS Services <info@ojs-services.com>
+- Sürüm 1.0.0.7 · Lisans GNU GPL v3 (`LICENSE`) · Geliştirici: OJS Services <info@ojs-services.com>
 - OJS 3.3.0-22'de test edildi (PHP 8.2 ve PHP 7.4 sözdizimi). Kod PHP 7.3+ hedefler.
 
 ## Kurulum
 
-1. Ayarlar → Web Sitesi → Eklentiler → **Yeni Eklenti Yükle**, `reviewerFollowUp-ojs3.3-1.0.0.6.tar.gz` dosyasını seçin.
+1. Ayarlar → Web Sitesi → Eklentiler → **Yeni Eklenti Yükle**, `reviewerFollowUp-ojs3.3-1.0.0.7.tar.gz` dosyasını seçin.
 2. Genel Eklentiler listesinde **Hakemlik Davet-Değerlendirme Takibi**'ni etkinleştirin.
 3. İsteğe bağlı: otomatik hatırlatmaları açmak için eklentinin **Ayarlar** bağlantısını kullanın.
 
@@ -38,7 +38,7 @@ Güvenceler:
 - Son 24 saatte hakeme herhangi bir hatırlatma ulaştıysa (eklentiden ya da OJS'in kendi bağlantısından) hiçbir şey gönderilmez; süre ayarlanabilir.
 - 3 günden fazla gecikmiş bir hatırlatma gönderilmez, atlanır.
 
-Ayarlar sayfasında son çalışma, OJS'in kendi otomatik hakem hatırlatmaları da açıksa bir uyarı, sıradaki otomatik hatırlatmalar (bir sonraki çalışmada kimlere gideceği) ve son gönderilen hatırlatmalar görünür.
+Ayarlar sayfasında bu derginin son otomatik çalışması (zamanı ve sayıları), OJS'in kendi otomatik hakem hatırlatmaları da açıksa bir uyarı, sıradaki otomatik hatırlatmalar (bir sonraki çalışmada kimlere gideceği) ve son gönderilen hatırlatmalar görünür.
 
 ### Otomatik hatırlatmalar ne zaman çalışır?
 
