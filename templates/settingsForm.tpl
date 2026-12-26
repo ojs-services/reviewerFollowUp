@@ -59,6 +59,13 @@
 		{/fbvFormSection}
 	{/fbvFormArea}
 
+	{* 3b. Manual reminder window (1.0.1.1) *}
+	{fbvFormArea id="reviewerFollowUpManual" title="plugins.generic.reviewerFollowUp.settings.manual.title"}
+		{fbvFormSection description="plugins.generic.reviewerFollowUp.settings.extendDays.description"}
+			{fbvElement type="text" id="extendDays" value=$extendDays label="plugins.generic.reviewerFollowUp.settings.extendDays" size=$fbvStyles.size.SMALL inline=true}
+		{/fbvFormSection}
+	{/fbvFormArea}
+
 	{* 4. Read-only status: last run, core conflict, dry-run preview, latest sends *}
 	{fbvFormArea id="reviewerFollowUpStatus" title="plugins.generic.reviewerFollowUp.settings.status.title"}
 		{if $statusError}

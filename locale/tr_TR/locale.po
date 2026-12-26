@@ -269,3 +269,81 @@ msgstr "Başarısız"
 
 msgid "plugins.generic.reviewerFollowUp.status.skipped"
 msgstr "Atlandı"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.title"
+msgstr "Son tarih"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.response"
+msgstr "Yanıt son tarihi ({$date}) geçti."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.review"
+msgstr "Değerlendirme son tarihi ({$date}) geçti."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keep"
+msgstr "Son tarih aynı kalsın ({$date})"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keepNone"
+msgstr "Son tarih aynı kalsın"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.response"
+msgstr "Yeni yanıt son tarihi:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.review"
+msgstr "Yeni değerlendirme son tarihi:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.reviewMoves"
+msgstr "Değerlendirme son tarihi de aynı gün sayısı kadar ileri alınır."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.emailNote"
+msgstr "Yeni tarih e-posta gönderilmeden önce kaydedilir; e-posta metnindeki eski tarih yenisiyle değiştirilir."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.notInText"
+msgstr "E-posta metninde geçerli son tarih ({$date}) geçmiyor. Tarihi değiştirirseniz hakemin görmesi için yeni tarihi metne eklemeniz iyi olur."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.dateInvalid"
+msgstr "Lütfen geçerli bir tarih girin."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.datePast"
+msgstr "Yeni son tarih geçmişte olamaz."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sentExtended"
+msgstr "Son tarih uzatıldı ve hatırlatma gönderildi."
+
+msgid "plugins.generic.reviewerFollowUp.notification.extendedNotSent"
+msgstr "Son tarih uzatıldı, e-posta gönderilemedi."
+
+msgid "plugins.generic.reviewerFollowUp.notification.changed"
+msgstr "Bu pencere açıkken hakem yanıt verdi. Hiçbir şey değiştirilmedi ve gönderilmedi; lütfen hatırlatmayı yeniden açın."
+
+msgid "plugins.generic.reviewerFollowUp.settings.manual.title"
+msgstr "Elle hatırlatma penceresi"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays"
+msgstr "Hatırlatırken önerilecek ek süre (gün)"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays.description"
+msgstr "Hatırlatma penceresi, son tarih geçmişse bugünden, geçmemişse mevcut son tarihten bu kadar gün sonrasını yeni son tarih olarak önerir. 0 = öneri yok. Tarih yalnız editör seçerse değişir."
+
+msgid "plugins.generic.reviewerFollowUp.history.title"
+msgstr "Bu gönderiye daha önce davet edilenler"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.removed"
+msgstr "yanıtlamadan kaldırıldı"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.cancelled"
+msgstr "kabul ettikten sonra iptal edildi"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.declined"
+msgstr "reddetti"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.completed"
+msgstr "değerlendirmesini tamamladı"
+
+msgid "plugins.generic.reviewerFollowUp.history.detail"
+msgstr "tur {$round}, {$date}"
+
+msgid "plugins.generic.reviewerFollowUp.history.mark"
+msgstr "Daha önce davet edildi"
+
+msgid "plugins.generic.reviewerFollowUp.history.note"
+msgstr "Yalnız bilgi içindir; bu eklenti seçimi engellemez."

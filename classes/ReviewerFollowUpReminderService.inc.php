@@ -13,7 +13,9 @@
  *        automatic rules alike. Mirrors the email preparation of core
  *        ReviewReminder (access key, review URL, signature, sender) but
  *        checks the send result, skips disabled reviewers, logs every
- *        attempt and never writes to review_assignments (guide D-5).
+ *        attempt. Sending never writes to review_assignments (guide D-5);
+ *        a new deadline from the manual modal is written separately, by
+ *        ReviewerFollowUpDeadline, before the send.
  */
 
 import('lib.pkp.classes.mail.SubmissionMailTemplate');
@@ -227,8 +229,12 @@ class ReviewerFollowUpReminderService
         if ($context->getData('reviewerAccessKeysEnabled')) {
             import('lib.pkp.classes.security.AccessKeyManager');
             $accessKeyManager = new AccessKeyManager();
-            // Key lifetime is the typical review period plus four weeks, as in core.
+            // Key lifetime is the typical review period plus four weeks, as in
+            // core, and at least until the day after the later deadline, so a
+            // moved deadline is still covered by the link.
             $keyLifetime = ((int) $context->getData('numWeeksPerReview') + 4) * 7;
+            $lastDeadline = max((string) $reviewAssignment->getDateDue(), (string) $reviewAssignment->getDateResponseDue());
+            $keyLifetime = max($keyLifetime, self::daysUntil($lastDeadline) + 1);
             $accessKey = $accessKeyManager->createKey($context->getId(), $reviewer->getId(), $reviewAssignment->getId(), $keyLifetime);
             $reviewUrlArgs = array_merge($reviewUrlArgs, ['reviewId' => $reviewAssignment->getId(), 'key' => $accessKey]);
         }
@@ -266,9 +272,12 @@ class ReviewerFollowUpReminderService
     }
 
     /**
+     * Date as the reminder emails show it (journal's short date format).
+     * @param $context Context
+     * @param $date string|null
      * @return string
      */
-    protected function formatDate($context, $date)
+    public function formatDate($context, $date)
     {
         $time = $date ? strtotime($date) : false;
         if ($time === false) {

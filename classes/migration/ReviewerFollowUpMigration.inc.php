@@ -69,6 +69,32 @@ class ReviewerFollowUpMigration extends Migration
     }
 
     /**
+     * Reviewers removed before they answered (1.0.1.1). OJS deletes such a
+     * review assignment, so this is the only trace left of the invitation.
+     * Ids only: no names or email addresses. Written from the
+     * EditorAction::clearReview hook; a row counts only while its review_id
+     * is gone from review_assignments (the core removal may still stop
+     * after the hook).
+     * @return array column name => callable(Blueprint)
+     */
+    protected function getRemovedColumns()
+    {
+        return [
+            'removed_id' => function (Blueprint $table) { $table->bigIncrements('removed_id'); },
+            'context_id' => function (Blueprint $table) { $table->bigInteger('context_id'); },
+            'submission_id' => function (Blueprint $table) { $table->bigInteger('submission_id'); },
+            'review_id' => function (Blueprint $table) { $table->bigInteger('review_id'); },
+            'reviewer_id' => function (Blueprint $table) { $table->bigInteger('reviewer_id'); },
+            'review_round_id' => function (Blueprint $table) { $table->bigInteger('review_round_id')->nullable(); },
+            'round' => function (Blueprint $table) { $table->smallInteger('round')->nullable(); },
+            'stage_id' => function (Blueprint $table) { $table->bigInteger('stage_id')->nullable(); },
+            'date_notified' => function (Blueprint $table) { $table->dateTime('date_notified')->nullable(); },
+            'date_removed' => function (Blueprint $table) { $table->dateTime('date_removed'); },
+            'removed_by' => function (Blueprint $table) { $table->bigInteger('removed_by')->nullable(); },
+        ];
+    }
+
+    /**
      * Run the migration.
      */
     public function up()
@@ -81,6 +107,11 @@ class ReviewerFollowUpMigration extends Migration
 
         $this->createOrComplete('reviewer_followup_sent', $this->getSentColumns(), function (Blueprint $table) {
             $table->unique(['review_id', 'rule_key'], 'rfu_sent_review_rule');
+        });
+
+        $this->createOrComplete('reviewer_followup_removed', $this->getRemovedColumns(), function (Blueprint $table) {
+            $table->index(['submission_id'], 'rfu_removed_submission_id');
+            $table->index(['reviewer_id'], 'rfu_removed_reviewer_id');
         });
     }
 

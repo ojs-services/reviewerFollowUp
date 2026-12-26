@@ -269,3 +269,81 @@ msgstr "Fallido"
 
 msgid "plugins.generic.reviewerFollowUp.status.skipped"
 msgstr "Omitido"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.title"
+msgstr "Fecha límite"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.response"
+msgstr "La fecha límite de respuesta ({$date}) ya pasó."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.review"
+msgstr "La fecha límite de la revisión ({$date}) ya pasó."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keep"
+msgstr "Mantener la fecha límite ({$date})"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keepNone"
+msgstr "Mantener la fecha límite"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.response"
+msgstr "Nueva fecha límite de respuesta:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.review"
+msgstr "Nueva fecha límite de la revisión:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.reviewMoves"
+msgstr "La fecha límite de la revisión se mueve el mismo número de días."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.emailNote"
+msgstr "La nueva fecha se guarda antes de enviar el correo, y la fecha antigua del texto se reemplaza por la nueva."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.notInText"
+msgstr "El texto del correo no contiene la fecha límite actual ({$date}). Si cambia la fecha, añada la nueva al texto para que el revisor la vea."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.dateInvalid"
+msgstr "Introduzca una fecha válida."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.datePast"
+msgstr "La nueva fecha límite no puede estar en el pasado."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sentExtended"
+msgstr "Fecha límite ampliada y recordatorio enviado."
+
+msgid "plugins.generic.reviewerFollowUp.notification.extendedNotSent"
+msgstr "Fecha límite ampliada, pero no se pudo enviar el correo."
+
+msgid "plugins.generic.reviewerFollowUp.notification.changed"
+msgstr "El revisor respondió mientras esta ventana estaba abierta. No se cambió ni se envió nada; abra el recordatorio de nuevo."
+
+msgid "plugins.generic.reviewerFollowUp.settings.manual.title"
+msgstr "Ventana de recordatorio manual"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays"
+msgstr "Días adicionales propuestos al recordar"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays.description"
+msgstr "La ventana de recordatorio propone una nueva fecha límite estos días después de hoy si la fecha ya pasó, o de la fecha actual. 0 = sin propuesta. La fecha solo cambia si el editor la selecciona."
+
+msgid "plugins.generic.reviewerFollowUp.history.title"
+msgstr "Invitados antes a este envío"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.removed"
+msgstr "retirado antes de responder"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.cancelled"
+msgstr "cancelado tras aceptar"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.declined"
+msgstr "rechazó"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.completed"
+msgstr "completó la revisión"
+
+msgid "plugins.generic.reviewerFollowUp.history.detail"
+msgstr "ronda {$round}, {$date}"
+
+msgid "plugins.generic.reviewerFollowUp.history.mark"
+msgstr "Invitado antes"
+
+msgid "plugins.generic.reviewerFollowUp.history.note"
+msgstr "Solo informativo; este plugin no impide la selección."

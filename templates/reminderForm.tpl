@@ -45,6 +45,49 @@
 		</table>
 	{/fbvFormArea}
 
+	{* New deadline (1.0.1.1): nothing changes unless "extend" is selected. *}
+	{fbvFormArea id="reviewerFollowUpDeadline" title="plugins.generic.reviewerFollowUp.modal.deadline.title"}
+		<input type="hidden" name="dateField" value="{$dateField|escape}" />
+		{if $deadline.overdue}
+			<p class="description">{translate key="plugins.generic.reviewerFollowUp.modal.deadline.overdue.`$deadline.field`" date=$deadline.current|date_format:$dateFormatShort}</p>
+		{/if}
+		{if $dateNotInText && $deadline.current}
+			<p class="reviewerFollowUpDeadline__notInText">{translate key="plugins.generic.reviewerFollowUp.modal.deadline.notInText" date=$deadline.current|date_format:$dateFormatShort}</p>
+		{/if}
+		<div class="reviewerFollowUpDeadline">
+			<label class="reviewerFollowUpDeadline__option">
+				<input type="radio" name="dateAction" value="keep"{if $dateAction != 'extend'} checked{/if} />
+				{if $deadline.current}
+					{translate key="plugins.generic.reviewerFollowUp.modal.deadline.keep" date=$deadline.current|date_format:$dateFormatShort}
+				{else}
+					{translate key="plugins.generic.reviewerFollowUp.modal.deadline.keepNone"}
+				{/if}
+			</label>
+			<label class="reviewerFollowUpDeadline__option">
+				<input type="radio" name="dateAction" value="extend"{if $dateAction == 'extend'} checked{/if} />
+				{translate key="plugins.generic.reviewerFollowUp.modal.deadline.new.`$deadline.field`"}
+				<input type="date" name="newDueDate" id="reviewerFollowUpNewDueDate" value="{$newDueDate|escape}" min="{$minDate|escape}" />
+			</label>
+		</div>
+		<p class="description">
+			{if $deadline.field == 'response'}{translate key="plugins.generic.reviewerFollowUp.modal.deadline.reviewMoves"} {/if}
+			{translate key="plugins.generic.reviewerFollowUp.modal.deadline.emailNote"}
+		</p>
+	{/fbvFormArea}
+	<script>
+		$(function() {ldelim}
+			// Picking a date selects "new deadline".
+			$('#reviewerFollowUpNewDueDate').on('change input focus', function() {ldelim}
+				$('#reviewerFollowUpReminderForm input[name=dateAction][value=extend]').prop('checked', true);
+			{rdelim});
+		{rdelim});
+	</script>
+	<style>
+		.reviewerFollowUpDeadline__option {ldelim} display: block; margin: 0.5rem 0; line-height: 2; {rdelim}
+		.reviewerFollowUpDeadline__option input[type=date] {ldelim} margin-left: 0.5rem; padding: 0.25rem; max-width: 100%; {rdelim}
+		.reviewerFollowUpDeadline__notInText {ldelim} border-left: 4px solid #d00a6c; padding: 0.5rem 0.75rem; background: #fff5f9; {rdelim}
+	</style>
+
 	{fbvFormArea id="reviewerFollowUpMessage"}
 		{fbvFormSection title="plugins.generic.reviewerFollowUp.modal.subject" required=true}
 			{fbvElement type="text" id="subject" value=$subject required=true}

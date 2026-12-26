@@ -48,6 +48,7 @@ class ReviewerFollowUpSettingsForm extends Form
             $this->addRangeCheck($settingName, self::DAYS_MIN, self::DAYS_MAX);
         }
         $this->addRangeCheck('cooldownHours', self::COOLDOWN_MIN, self::COOLDOWN_MAX);
+        $this->addRangeCheck('extendDays', 0, 90);
 
         // The second reminder of a pair must come after the first one.
         $this->addCheck(new FormValidatorCustom($this, 'inviteDays2', FORM_VALIDATOR_OPTIONAL_VALUE, $prefix . 'inviteOrder', function ($value) {
@@ -134,7 +135,7 @@ class ReviewerFollowUpSettingsForm extends Form
         return array_merge(
             ['autoEnabled'],
             array_values(ReviewerFollowUpPlugin::AUTO_RULES),
-            ['cooldownHours', 'onlyNewAssignments']
+            ['cooldownHours', 'onlyNewAssignments', 'extendDays']
         );
     }
 
@@ -210,6 +211,7 @@ class ReviewerFollowUpSettingsForm extends Form
         }
         $plugin->updateSetting($contextId, 'cooldownHours', (int) $this->getData('cooldownHours'), 'int');
         $plugin->updateSetting($contextId, 'onlyNewAssignments', (bool) $this->getData('onlyNewAssignments'), 'bool');
+        $plugin->updateSetting($contextId, 'extendDays', (int) $this->getData('extendDays'), 'int');
 
         parent::execute(...$functionArgs);
     }

@@ -92,6 +92,12 @@ class ReviewerFollowUpPlugin extends GenericPlugin
         $this->import('classes.ReviewerFollowUpLogDAO');
         DAORegistry::registerDAO('ReviewerFollowUpLogDAO', new ReviewerFollowUpLogDAO());
 
+        // Account merges are site-wide and may run where this plugin looks
+        // disabled; the removed-reviewer trace must follow the account anyway.
+        $this->import('classes.ReviewerFollowUpInvitationHistory');
+        $history = new ReviewerFollowUpInvitationHistory($this);
+        HookRegistry::register('UserAction::mergeUsers', [$history, 'callbackMergeUsers']);
+
         if ($this->getEnabled($mainContextId)) {
             $this->selfHeal();
             // Editorial reviewer grid only; the author dashboard grid
@@ -99,6 +105,9 @@ class ReviewerFollowUpPlugin extends GenericPlugin
             HookRegistry::register('reviewergridhandler::initfeatures', [$this, 'callbackInitGridFeatures']);
             HookRegistry::register('LoadComponentHandler', [$this, 'callbackLoadComponentHandler']);
             HookRegistry::register('TemplateManager::setupBackendPage', [$this, 'callbackBackendPage']);
+            // "Invited to this submission before" (1.0.1.1).
+            HookRegistry::register('EditorAction::clearReview', [$history, 'callbackClearReview']);
+            HookRegistry::register('advancedsearchreviewerform::display', [$history, 'callbackReviewerFormDisplay']);
         }
 
         return true;
@@ -288,6 +297,7 @@ class ReviewerFollowUpPlugin extends GenericPlugin
             'responseDueBeforeDays' => 0,
             'cooldownHours' => 24,
             'onlyNewAssignments' => true,
+            'extendDays' => 7,
         ];
     }
 

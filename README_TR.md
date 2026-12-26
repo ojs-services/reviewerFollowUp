@@ -4,12 +4,12 @@
 
 **OJS 3.3** (3.3.0-14 ve üzeri) için genel eklenti. Değerlendirme davetini yanıtlamamış ya da daveti kabul edip değerlendirmesini göndermemiş hakemlere hatırlatma gönderir: hakem listesinden elle ya da kurallarla otomatik. Her denemeyi kayda alır.
 
-- Sürüm 1.0.0.7 · Lisans GNU GPL v3 (`LICENSE`) · Geliştirici: OJS Services <info@ojs-services.com>
+- Sürüm 1.0.1.1 · Lisans GNU GPL v3 (`LICENSE`) · Geliştirici: OJS Services <info@ojs-services.com>
 - OJS 3.3.0-22'de test edildi (PHP 8.2 ve PHP 7.4 sözdizimi). Kod PHP 7.3+ hedefler.
 
 ## Kurulum
 
-1. Ayarlar → Web Sitesi → Eklentiler → **Yeni Eklenti Yükle**, `reviewerFollowUp-ojs3.3-1.0.0.7.tar.gz` dosyasını seçin.
+1. Ayarlar → Web Sitesi → Eklentiler → **Yeni Eklenti Yükle**, `reviewerFollowUp-ojs3.3-1.0.1.1.tar.gz` dosyasını seçin.
 2. Genel Eklentiler listesinde **Hakemlik Davet-Değerlendirme Takibi**'ni etkinleştirin.
 3. İsteğe bağlı: otomatik hatırlatmaları açmak için eklentinin **Ayarlar** bağlantısını kullanın.
 
@@ -19,7 +19,22 @@
 
 Değerlendirme aşaması → hakem satırını açın (▸) → **Hatırlatma Gönder**. Buton yalnızca hâlâ hakemi bekleyen atamalarda görünür: reddedilmemiş, iptal edilmemiş, tamamlanmamış ve güncel değerlendirme turunda. Pencerede davet, yanıt, kabul ve son tarihler ile son hatırlatma (bu eklentiden ya da OJS'ten) görünür. Şablon hakemin durumuna göre seçilir (davet yanıtlanmadı → `REVIEWER_FOLLOWUP_INVITE`, kabul edildi → `REVIEWER_FOLLOWUP_REVIEW`); konu ve metin düzenlenebilir. Devre dışı hakem hesaplarına gönderilmez. Gönderebilecek kişiler OJS'in kendi hakem araçlarıyla aynıdır (dergi yöneticileri, değerlendirme aşamasına atanmış alan editörleri ve asistanlar; gönderinin yazarı olan kullanıcı hiçbir zaman).
 
+**Aynı pencerede son tarihi uzatma:** pencere geçerli son tarihi gösterir (davet yanıtlanmamışsa yanıt son tarihi, kabul edilmişse değerlendirme son tarihi). Son tarih geçmişse yeni bir tarih önerilir (bugün + eklenti ayarındaki gün sayısı, varsayılan 7) ve seçili gelir; geçmemişse "Son tarih aynı kalsın" seçili gelir. Yeni tarih seçerseniz:
+- önce tarih kaydedilir, sonra e-posta gider; e-posta gitmezse yeni tarih kalır ve bu size bildirilir;
+- konu ve metindeki eski tarih yenisiyle değiştirilir; metinde geçerli son tarih geçmiyorsa pencere bunu söyler, yeni tarihi metne siz ekleyebilirsiniz;
+- yanıt son tarihi uzatılırsa değerlendirme son tarihi de aynı gün sayısı kadar kayar;
+- geçmiş tarih kabul edilmez;
+- "son tarihten kaç gün önce" kuralı yeni tarih için bir kez daha gidebilir;
+- değişiklik gönderinin Etkinlik Kaydı'nda OJS'in kendi metniyle görünür;
+- pencere açıkken hakem yanıt verirse hiçbir şey değişmez ve gönderilmez.
+
+OJS'in kendi tarih düzenleme penceresi değişmez. Otomatik hatırlatmalar son tarihi hiçbir zaman değiştirmez.
+
 **OJS'in kendi "Hatırlatma Gönder" bağlantısından farkı:** OJS bağlantısını yalnızca süre geçtikten sonra gösterir ve hakem daveti hiç yanıtlamamış olsa bile "değerlendirmeyi kabul ettiniz" metnini kullanır. Bu eklentinin butonu atama açık olduğu sürece kullanılabilir ve doğru metni seçer. OJS bağlantısına dokunulmaz; ikisi de kullanılabilir.
+
+## Daha önce davet edilen hakemler
+
+**Hakem Ekle** penceresinde, hakem listesinin üstündeki kutu bu gönderiye daha önce kimlerin davet edildiğini tur ve tarihiyle gösterir: yanıt vermeden kaldırıldı, kabul ettikten sonra iptal edildi, reddetti ya da değerlendirmeyi tamamladı. Bu hakemler listede de işaretlenir. Yalnız bilgi içindir: eklenti seçimi engellemez. Ret, iptal ve tamamlanan değerlendirmeler OJS'in kendi kayıtlarından gösterilir; eklenti kurulmadan öncekiler de görünür. Hakem yanıt vermeden kaldırılan davetler ise OJS bunları sildiği için yalnız eklentinin kurulduğu (ya da 1.0.1.1'a yükseltildiği) andan itibaren kaydedilir; eklenti yalnız numara ve tarih saklar, ad ya da e-posta saklamaz. Kutuyu yalnız Hakem Ekle penceresini açabilen kullanıcılar görür; gönderinin yazarı hiçbir zaman görmez.
 
 ## Otomatik hatırlatmalar (varsayılan kapalı)
 
@@ -58,7 +73,7 @@ Değişkenler: `{$reviewerName}`, `{$reviewerUserName}`, `{$submissionTitle}`, `
 
 ## Kayıt
 
-Her deneme (gönderildi, başarısız, atlandı) eklentinin kendi kaydına yazılır; gönderilen hatırlatmalar gönderinin Etkinlik Kaydı'nda da görünür. "Gönderildi", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir; gelen kutusuna ulaştığı doğrulanamaz. Eklenti OJS'in hakem atama verisini hiç değiştirmez. Tabloları (`reviewer_followup_log`, `reviewer_followup_sent`) eklenti devre dışı bırakıldığında ya da kaldırıldığında silinmez.
+Her deneme (gönderildi, başarısız, atlandı) eklentinin kendi kaydına yazılır; gönderilen hatırlatmalar gönderinin Etkinlik Kaydı'nda da görünür. "Gönderildi", OJS e-posta sisteminin iletiyi kabul ettiği anlamına gelir; gelen kutusuna ulaştığı doğrulanamaz. Hatırlatma göndermek OJS'in hakem atama verisini değiştirmez; eklentinin orada yaptığı tek değişiklik, editörün hatırlatma penceresinde seçtiği yeni son tarihtir (yanıt ve değerlendirme son tarihi). Tabloları (`reviewer_followup_log`, `reviewer_followup_sent`, `reviewer_followup_removed`) eklenti devre dışı bırakıldığında ya da kaldırıldığında silinmez.
 
 Eklentinin iç adı `reviewerFollowUp` olarak kalır (klasör, ayarlar, tablolar, şablon anahtarları).
 

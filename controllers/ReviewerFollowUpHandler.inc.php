@@ -110,11 +110,17 @@ class ReviewerFollowUpHandler extends Handler
             return new JSONMessage(false, $e->getMessage());
         }
 
+        // Message: the send result, and whether the deadline moved. A moved
+        // deadline stays moved when the email did not go out (date first).
+        $key = $result['status'];
+        if (!empty($result['extended'])) {
+            $key = $result['status'] === 'sent' ? 'sentExtended' : 'extendedNotSent';
+        }
         $notificationManager = new NotificationManager();
         $notificationManager->createTrivialNotification(
             $request->getUser()->getId(),
             $result['status'] === 'sent' ? NOTIFICATION_TYPE_SUCCESS : NOTIFICATION_TYPE_ERROR,
-            ['contents' => __('plugins.generic.reviewerFollowUp.notification.' . $result['status'])]
+            ['contents' => __('plugins.generic.reviewerFollowUp.notification.' . $key)]
         );
         $reviewAssignment = $this->getAuthorizedContextObject(ASSOC_TYPE_REVIEW_ASSIGNMENT);
         return DAO::getDataChangedEvent($reviewAssignment->getId());

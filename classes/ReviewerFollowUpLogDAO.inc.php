@@ -10,9 +10,11 @@
  * @ingroup plugins_generic_reviewerFollowUp
  *
  * @brief Access to reviewer_followup_log (append-only, guide I-6: no UPDATE,
- *        no DELETE) and to the reviewer_followup_sent claim ledger. Every
- *        query goes through guard(): a missing table clears the schema
- *        stamp and surfaces a readable error (D-20).
+ *        no DELETE), to the reviewer_followup_sent claim ledger (a claim of a
+ *        "before the deadline" rule is reopened when the deadline moves) and
+ *        to reviewer_followup_removed (reviewers removed before answering).
+ *        Every query goes through guard(): a missing table clears the
+ *        schema stamp and surfaces a readable error (D-20).
  */
 
 import('lib.pkp.classes.db.DAO');
@@ -31,6 +33,7 @@ class ReviewerFollowUpLogDAO extends DAO
 {
     const TABLE = 'reviewer_followup_log';
     const SENT_TABLE = 'reviewer_followup_sent';
+    const REMOVED_TABLE = 'reviewer_followup_removed';
 
     /** SQLSTATE codes for "table does not exist" (MySQL/MariaDB, PostgreSQL). */
     const MISSING_TABLE_STATES = ['42S02', '42P01'];
@@ -162,6 +165,87 @@ class ReviewerFollowUpLogDAO extends DAO
                 ->groupBy('review_id')
                 ->pluck('last_sent', 'review_id')
                 ->all();
+        });
+    }
+
+    /**
+     * Reopen claims of the given rules, so a "N days before the deadline"
+     * reminder can go out once more for a moved deadline. Other rules keep
+     * their claims (invite_* and accept_* count from the invitation and
+     * acceptance dates, which do not move).
+     * @param $reviewId int
+     * @param $ruleKeys array
+     * @return int Number of claims reopened
+     */
+    public function reopenClaims($reviewId, $ruleKeys)
+    {
+        if (empty($ruleKeys)) {
+            return 0;
+        }
+        return (int) $this->guard(function () use ($reviewId, $ruleKeys) {
+            return Capsule::table(self::SENT_TABLE)
+                ->where('review_id', (int) $reviewId)
+                ->whereIn('rule_key', array_values($ruleKeys))
+                ->delete();
+        });
+    }
+
+    /**
+     * Remember a reviewer removed before answering. Ids and dates only.
+     * @param $row array Column => value
+     * @return int
+     */
+    public function insertRemoved($row)
+    {
+        return (int) $this->guard(function () use ($row) {
+            return Capsule::table(self::REMOVED_TABLE)->insertGetId($row, 'removed_id');
+        });
+    }
+
+    /**
+     * Merged accounts (UserAction::mergeUsers): the trace follows the
+     * reviewer to the account that remains.
+     * @param $oldUserId int
+     * @param $newUserId int
+     */
+    public function mergeUsers($oldUserId, $newUserId)
+    {
+        $this->guard(function () use ($oldUserId, $newUserId) {
+            Capsule::table(self::REMOVED_TABLE)->where('reviewer_id', (int) $oldUserId)->update(['reviewer_id' => (int) $newUserId]);
+            Capsule::table(self::REMOVED_TABLE)->where('removed_by', (int) $oldUserId)->update(['removed_by' => (int) $newUserId]);
+        });
+    }
+
+    /**
+     * Every earlier invitation of this submission, all rounds and stages,
+     * in one query: what review_assignments still holds (declined,
+     * cancelled after accepting, completed; read, never copied) plus the
+     * reviewers removed before answering whose assignment is really gone.
+     * Open assignments are left out: the reviewer list already shows them.
+     * @param $submissionId int
+     * @return array of stdClass: reviewer_id, status, round, event_date
+     */
+    public function getInvitationHistory($submissionId)
+    {
+        $sql = "SELECT r.reviewer_id,
+                    CASE WHEN r.declined = 1 THEN 'declined'
+                         WHEN r.cancelled = 1 THEN 'cancelled'
+                         ELSE 'completed' END AS status,
+                    r.round,
+                    CASE WHEN r.declined = 1 THEN COALESCE(r.date_confirmed, r.last_modified)
+                         WHEN r.cancelled = 1 THEN r.last_modified
+                         ELSE r.date_completed END AS event_date
+                FROM review_assignments r
+                WHERE r.submission_id = ?
+                    AND (r.declined = 1 OR r.cancelled = 1 OR r.date_completed IS NOT NULL)
+                UNION ALL
+                SELECT d.reviewer_id, 'removed' AS status, d.round, d.date_removed AS event_date
+                FROM " . self::REMOVED_TABLE . " d
+                WHERE d.submission_id = ?
+                    AND NOT EXISTS (SELECT 1 FROM review_assignments r2 WHERE r2.review_id = d.review_id)
+                ORDER BY event_date DESC";
+        return $this->guard(function () use ($sql, $submissionId) {
+            return Capsule::select($sql, [(int) $submissionId, (int) $submissionId]);
         });
     }
 

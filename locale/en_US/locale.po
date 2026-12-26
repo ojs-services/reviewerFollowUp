@@ -269,3 +269,81 @@ msgstr "Failed"
 
 msgid "plugins.generic.reviewerFollowUp.status.skipped"
 msgstr "Skipped"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.title"
+msgstr "Deadline"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.response"
+msgstr "The response deadline ({$date}) has passed."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.overdue.review"
+msgstr "The review deadline ({$date}) has passed."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keep"
+msgstr "Keep the deadline ({$date})"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.keepNone"
+msgstr "Keep the deadline"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.response"
+msgstr "New response deadline:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.new.review"
+msgstr "New review deadline:"
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.reviewMoves"
+msgstr "The review deadline moves by the same number of days."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.emailNote"
+msgstr "The new date is saved before the email is sent, and the old date in the email text is replaced with the new one."
+
+msgid "plugins.generic.reviewerFollowUp.modal.deadline.notInText"
+msgstr "The email text does not contain the current deadline ({$date}). If you change the date, add the new date to the text so the reviewer sees it."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.dateInvalid"
+msgstr "Please enter a valid date."
+
+msgid "plugins.generic.reviewerFollowUp.modal.error.datePast"
+msgstr "The new deadline cannot be in the past."
+
+msgid "plugins.generic.reviewerFollowUp.notification.sentExtended"
+msgstr "Deadline extended and reminder sent."
+
+msgid "plugins.generic.reviewerFollowUp.notification.extendedNotSent"
+msgstr "Deadline extended, but the email could not be sent."
+
+msgid "plugins.generic.reviewerFollowUp.notification.changed"
+msgstr "The reviewer answered while this window was open. Nothing was changed or sent; please open the reminder again."
+
+msgid "plugins.generic.reviewerFollowUp.settings.manual.title"
+msgstr "Manual reminder window"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays"
+msgstr "Extra days proposed when reminding"
+
+msgid "plugins.generic.reviewerFollowUp.settings.extendDays.description"
+msgstr "The reminder window proposes a new deadline this many days from today when the deadline has passed, or from the current deadline. 0 = no proposal. The date changes only when the editor selects it."
+
+msgid "plugins.generic.reviewerFollowUp.history.title"
+msgstr "Invited to this submission before"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.removed"
+msgstr "removed before answering"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.cancelled"
+msgstr "cancelled after accepting"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.declined"
+msgstr "declined"
+
+msgid "plugins.generic.reviewerFollowUp.history.status.completed"
+msgstr "completed the review"
+
+msgid "plugins.generic.reviewerFollowUp.history.detail"
+msgstr "round {$round}, {$date}"
+
+msgid "plugins.generic.reviewerFollowUp.history.mark"
+msgstr "Invited before"
+
+msgid "plugins.generic.reviewerFollowUp.history.note"
+msgstr "For information only; this plugin does not block the selection."

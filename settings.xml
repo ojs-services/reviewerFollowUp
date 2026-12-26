@@ -49,4 +49,8 @@
 		<name>onlyNewAssignments</name>
 		<value>true</value>
 	</setting>
+	<setting type="int">
+		<name>extendDays</name>
+		<value>7</value>
+	</setting>
 </plugin_settings>
